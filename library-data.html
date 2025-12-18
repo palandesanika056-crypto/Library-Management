@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Library Data | PCE Library</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fb;
+}
+
+/* ===== LAYOUT ===== */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #003366, #001f3f);
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: white;
+    border-radius: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ===== MAIN ===== */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    color: #003366;
+}
+
+.btn-add {
+    background: #4caf50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ===== TABLE ===== */
+.section {
+    background: white;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+}
+
+th {
+    background: #f0f4ff;
+}
+
+tr {
+    border-bottom: 1px solid #ddd;
+}
+
+.type-book {
+    background: #2196f3;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.type-journal {
+    background: #ff9800;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.status.Available { color: #4caf50; font-weight: bold; }
+.status.Issued { color: #f44336; font-weight: bold; }
+
+.actions i {
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.actions .edit { color: #2196f3; }
+.actions .delete { color: #f44336; }
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 15px;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #003366;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.btn-save {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #4caf50;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 900px) {
+    .sidebar { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>PCE Admin</h2>
+        <a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="user-management.html"><i class="fas fa-users"></i> User Management</a>
+        <a href="library-data.html" class="active"><i class="fas fa-book"></i> Library Data</a>
+        <a href="roles.html"><i class="fas fa-shield-alt"></i> Roles & Permissions</a>
+        <a href="backup.html"><i class="fas fa-database"></i> Backup / Restore</a>
+        <a href="settings.html"><i class="fas fa-cog"></i> System Settings</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>Library Data</h1>
+            <button class="btn-add" onclick="openModal()">
+                <i class="fas fa-plus"></i> Add New Item
+            </button>
+        </div>
+
+        <div class="section">
+            <table id="libraryTable">
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Data Structures & Algorithms</td>
+                    <td>Computer Science</td>
+                    <td><span class="type-book">Book</span></td>
+                    <td><span class="status Available">Available</span></td>
+                    <td class="actions">
+                        <i class="fas fa-edit edit" onclick="editItem(this)"></i>
+                        <i class="fas fa-trash delete" onclick="deleteItem(this)"></i>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="itemModal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Add New Item</h2>
+        <input type="text" id="title" placeholder="Title">
+        <input type="text" id="category" placeholder="Category">
+        <select id="type">
+            <option value="Book">Book</option>
+            <option value="Journal">Journal</option>
+        </select>
+        <select id="status">
+            <option value="Available">Available</option>
+            <option value="Issued">Issued</option>
+        </select>
+        <button class="btn-save" onclick="saveItem()">Save</button>
+    </div>
+</div>
+
+<script>
+let editingRow = null;
+
+function openModal() {
+    itemModal.style.display = 'flex';
+    modalTitle.innerText = 'Add New Item';
+    title.value = '';
+    category.value = '';
+    type.value = 'Book';
+    status.value = 'Available';
+    editingRow = null;
+}
+
+function saveItem() {
+    if (!title.value || !category.value) {
+        alert('Please fill all fields');
+        return;
+    }
+
+    const tbody = document.querySelector('#libraryTable tbody');
+    const badge = type.value === 'Book' ? 'type-book' : 'type-journal';
+
+    if (editingRow) {
+        editingRow.cells[0].innerText = title.value;
+        editingRow.cells[1].innerText = category.value;
+        editingRow.cells[2].innerHTML = `<span class="${badge}">${type.value}</span>`;
+        editingRow.cells[3].innerHTML = `<span class="status ${status.value}">${status.value}</span>`;
+    } else {
+        tbody.insertAdjacentHTML('beforeend', `
+        <tr>
+            <td>${title.value}</td>
+            <td>${category.value}</td>
+            <td><span class="${badge}">${type.value}</span></td>
+            <td><span class="status ${status.value}">${status.value}</span></td>
+            <td class="actions">
+                <i class="fas fa-edit edit" onclick="editItem(this)"></i>
+                <i class="fas fa-trash delete" onclick="deleteItem(this)"></i>
+            </td>
+        </tr>`);
+    }
+
+    closeModal();
+}
+
+function editItem(icon) {
+    editingRow = icon.closest('tr');
+    modalTitle.innerText = 'Edit Item';
+    title.value = editingRow.cells[0].innerText;
+    category.value = editingRow.cells[1].innerText;
+    type.value = editingRow.cells[2].innerText;
+    status.value = editingRow.cells[3].innerText;
+    itemModal.style.display = 'flex';
+}
+
+function deleteItem(icon) {
+    if (confirm('Delete this item?')) {
+        icon.closest('tr').remove();
+    }
+}
+
+function closeModal() {
+    itemModal.style.display = 'none';
+}
+
+const itemModal = document.getElementById('itemModal');
+const modalTitle = document.getElementById('modalTitle');
+const title = document.getElementById('title');
+const category = document.getElementById('category');
+const type = document.getElementById('type');
+const status = document.getElementById('status');
+
+window.onclick = e => {
+    if (e.target === itemModal) closeModal();
+};
+</script>
+
+</body>
+</html>

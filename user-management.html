@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Management | PCE Library</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fb;
+}
+
+/* ===== LAYOUT ===== */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #003366, #001f3f);
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: white;
+    border-radius: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ===== MAIN ===== */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    color: #003366;
+}
+
+.btn-add {
+    background: #2196f3;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ===== TABLE ===== */
+.section {
+    background: white;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+}
+
+th {
+    background: #f0f4ff;
+}
+
+tr {
+    border-bottom: 1px solid #ddd;
+}
+
+.role {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: white;
+}
+
+.Student { background: #2196f3; }
+.Staff   { background: #4caf50; }
+.Admin   { background: #ff9800; }
+
+.status.Active { color: #4caf50; font-weight: bold; }
+.status.Inactive { color: #f44336; font-weight: bold; }
+
+.actions i {
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.actions .edit { color: #2196f3; }
+.actions .delete { color: #f44336; }
+
+/* ===== MODAL ===== */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 15px;
+}
+
+.modal-content h2 {
+    margin-top: 0;
+    color: #003366;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.btn-save {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #2196f3;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 900px) {
+    .sidebar { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>PCE Admin</h2>
+        <a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="user-management.html" class="active"><i class="fas fa-users"></i> User Management</a>
+        <a href="library-data.html"><i class="fas fa-book"></i> Library Data</a>
+        <a href="roles.html"><i class="fas fa-shield-alt"></i> Roles & Permissions</a>
+        <a href="backup.html"><i class="fas fa-database"></i> Backup / Restore</a>
+        <a href="settings.html"><i class="fas fa-cog"></i> System Settings</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>User Management</h1>
+            <button class="btn-add" onclick="openModal()">
+                <i class="fas fa-user-plus"></i> Add User
+            </button>
+        </div>
+
+        <div class="section">
+            <table id="userTable">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>xyz</td>
+                    <td>xyz@pce.ac.in</td>
+                    <td><span class="role Student">Student</span></td>
+                    <td><span class="status Active">Active</span></td>
+                    <td class="actions">
+                        <i class="fas fa-edit edit" onclick="editUser(this)"></i>
+                        <i class="fas fa-trash delete" onclick="deleteUser(this)"></i>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="userModal">
+    <div class="modal-content">
+        <h2 id="modalTitle">Add User</h2>
+        <input type="text" id="name" placeholder="Name">
+        <input type="email" id="email" placeholder="Email">
+        <select id="role">
+            <option value="Student">Student</option>
+            <option value="Staff">Staff</option>
+            <option value="Admin">Admin</option>
+        </select>
+        <select id="status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+        <button class="btn-save" onclick="saveUser()">Save</button>
+    </div>
+</div>
+
+<script>
+let editingRow = null;
+
+function openModal() {
+    document.getElementById('userModal').style.display = 'flex';
+    document.getElementById('modalTitle').innerText = 'Add User';
+    document.getElementById('name').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('role').value = 'Student';
+    document.getElementById('status').value = 'Active';
+    editingRow = null;
+}
+
+function saveUser() {
+    const name = nameInput.value.trim();
+    const email = emailInput.value.trim();
+    const role = roleSelect.value;
+    const status = statusSelect.value;
+
+    if (!name || !email) {
+        alert('Please fill all fields');
+        return;
+    }
+
+    const tbody = document.querySelector('#userTable tbody');
+
+    if (editingRow) {
+        editingRow.cells[0].innerText = name;
+        editingRow.cells[1].innerText = email;
+        editingRow.cells[2].innerHTML = `<span class="role ${role}">${role}</span>`;
+        editingRow.cells[3].innerHTML = `<span class="status ${status}">${status}</span>`;
+    } else {
+        tbody.insertAdjacentHTML('beforeend', `
+        <tr>
+            <td>${name}</td>
+            <td>${email}</td>
+            <td><span class="role ${role}">${role}</span></td>
+            <td><span class="status ${status}">${status}</span></td>
+            <td class="actions">
+                <i class="fas fa-edit edit" onclick="editUser(this)"></i>
+                <i class="fas fa-trash delete" onclick="deleteUser(this)"></i>
+            </td>
+        </tr>`);
+    }
+
+    closeModal();
+}
+
+function editUser(icon) {
+    editingRow = icon.closest('tr');
+    document.getElementById('modalTitle').innerText = 'Edit User';
+    nameInput.value = editingRow.cells[0].innerText;
+    emailInput.value = editingRow.cells[1].innerText;
+    roleSelect.value = editingRow.cells[2].innerText;
+    statusSelect.value = editingRow.cells[3].innerText;
+    userModal.style.display = 'flex';
+}
+
+function deleteUser(icon) {
+    if (confirm('Delete this user?')) {
+        icon.closest('tr').remove();
+    }
+}
+
+function closeModal() {
+    userModal.style.display = 'none';
+}
+
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const roleSelect = document.getElementById('role');
+const statusSelect = document.getElementById('status');
+const userModal = document.getElementById('userModal');
+
+window.onclick = e => {
+    if (e.target === userModal) closeModal();
+};
+</script>
+
+</body>
+</html>

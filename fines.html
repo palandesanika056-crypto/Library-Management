@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fines & Payments</title>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#c7f9ff,#e0c3fc);
+    min-height:100vh;
+}
+
+/* Header */
+header{
+    background:linear-gradient(90deg,#0ea5e9,#6366f1);
+    color:white;
+    padding:2% 4%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+header a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+/* Main Card */
+.container{
+    width:90%;
+    margin:4% auto;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(18px);
+    border-radius:25px;
+    padding:4%;
+    box-shadow:0 25px 45px rgba(0,0,0,0.25);
+}
+
+/* Title */
+.container h2{
+    margin-bottom:1%;
+}
+.container p{
+    margin-top:0;
+    opacity:0.8;
+}
+
+/* Fine Summary */
+.summary{
+    display:flex;
+    gap:4%;
+    margin:4% 0;
+}
+.summary-box{
+    width:48%;
+    background:rgba(255,255,255,0.45);
+    padding:4%;
+    border-radius:20px;
+    text-align:center;
+}
+.summary-box i{
+    font-size:200%;
+    color:#6366f1;
+}
+.summary-box h3{
+    margin:4% 0 2%;
+}
+.summary-box p{
+    font-size:160%;
+    font-weight:600;
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:3%;
+}
+th,td{
+    padding:2%;
+    text-align:center;
+}
+th{
+    background:rgba(99,102,241,0.2);
+}
+tr:hover{
+    background:rgba(99,102,241,0.1);
+}
+
+/* Status */
+.status{
+    padding:6% 18%;
+    border-radius:40px;
+    font-size:80%;
+    font-weight:600;
+}
+.pending{
+    background:rgba(239,68,68,0.25);
+    color:#7f1d1d;
+}
+.paid{
+    background:rgba(34,197,94,0.25);
+    color:#14532d;
+}
+
+/* Button */
+.pay-btn{
+    margin-top:4%;
+    padding:1.5% 5%;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(135deg,#0ea5e9,#6366f1);
+    color:white;
+    font-size:110%;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+.pay-btn:hover{
+    transform:scale(1.05);
+}
+
+/* Modal */
+#qrModal{
+    display:none; 
+    position:fixed; 
+    top:0; left:0; 
+    width:100%; height:100%; 
+    background: rgba(0,0,0,0.6); 
+    justify-content:center; 
+    align-items:center;
+}
+#qrModal .modal-content{
+    background:white; 
+    padding:2rem; 
+    border-radius:20px; 
+    text-align:center; 
+    position:relative;
+}
+#qrModal .close{
+    position:absolute; 
+    top:10px; 
+    right:15px; 
+    cursor:pointer; 
+    font-size:1.5rem;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:2%;
+    color:#1e293b;
+    font-weight:500;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .summary{
+        flex-direction:column;
+    }
+    .summary-box{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>💳 Fines & Payments</h2>
+    <a href="student-dashboard.html">⬅ Back to Dashboard</a>
+</header>
+
+<div class="container">
+    <h2>Your Fine Details</h2>
+    <p>View overdue fines and payment status</p>
+
+    <!-- Summary -->
+    <div class="summary">
+        <div class="summary-box">
+            <i class="fa-solid fa-book"></i>
+            <h3>Total Overdue Books</h3>
+            <p>2</p>
+        </div>
+
+        <div class="summary-box">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <h3>Total Fine Amount</h3>
+            <p>₹50</p>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <table>
+        <tr>
+            <th>Book Name</th>
+            <th>Due Date</th>
+            <th>Days Late</th>
+            <th>Fine</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Clean Code</td>
+            <td>20 Feb 2025</td>
+            <td>5 Days</td>
+            <td>₹25</td>
+            <td><span class="status pending">Pending</span></td>
+        </tr>
+
+        <tr>
+            <td>DBMS</td>
+            <td>18 Feb 2025</td>
+            <td>3 Days</td>
+            <td>₹25</td>
+            <td><span class="status pending">Pending</span></td>
+        </tr>
+    </table>
+
+    <!-- Pay Fine Button -->
+    <center>
+        <button class="pay-btn" id="payBtn">
+            <i class="fa-solid fa-credit-card"></i> Pay Fine
+        </button>
+    </center>
+</div>
+
+<!-- QR Code Modal -->
+<div id="qrModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Scan QR to Pay Fine</h3>
+        <p>Total Fine: ₹50</p>
+        <div id="qrCode"></div>
+        <p style="margin-top:1rem;">Use your banking app or UPI to pay</p>
+    </div>
+</div>
+
+<footer>
+© 2025 College Library Management System
+</footer>
+
+<!-- QR Code Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+    const payBtn = document.getElementById('payBtn');
+    const qrModal = document.getElementById('qrModal');
+    const closeModal = document.querySelector('#qrModal .close');
+    const qrCodeDiv = document.getElementById('qrCode');
+
+    payBtn.onclick = () => {
+        qrModal.style.display = 'flex';
+        qrCodeDiv.innerHTML = "";
+
+        // Generate QR code (replace UPI ID with official one if needed)
+        new QRCode(qrCodeDiv, {
+            text: "upi://pay?pa=pillai.library@upi&pn=Pillai+College+Library&am=50&cu=INR",
+            width: 200,
+            height: 200,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+        });
+    }
+
+    closeModal.onclick = () => qrModal.style.display = 'none';
+    window.onclick = (e) => { if(e.target == qrModal) qrModal.style.display = 'none'; }
+</script>
+
+</body>
+</html>

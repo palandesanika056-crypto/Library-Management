@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+
+<!-- Icons & Font -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#c7f9ff,#e0c3fc);
+    min-height:100vh;
+}
+
+/* Header */
+header{
+    background:linear-gradient(90deg,#0ea5e9,#6366f1);
+    color:white;
+    padding:2% 4%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2% 5% rgba(0,0,0,0.25);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+header a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+header a:hover{
+    text-decoration:underline;
+}
+
+/* Container */
+.container{
+    width:90%;
+    margin:4% auto;
+    padding:4%;
+}
+
+/* Loading Animation */
+#loading{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:50vh;
+    font-size:2vw;
+    color:#6366f1;
+}
+#loading i{
+    margin-left:1vw;
+    animation:spin 1s linear infinite;
+}
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+/* Profile Card */
+.profile-card{
+    display:none;
+    background:rgba(255,255,255,0.9);
+    border-radius:20px;
+    box-shadow:0 2% 5% rgba(0,0,0,0.2);
+    padding:4%;
+    max-width:900px;
+    margin:auto;
+    transition:0.5s;
+}
+
+/* Profile Top */
+.profile-top{
+    display:flex;
+    align-items:center;
+    gap:5%;
+}
+
+/* Avatar */
+.avatar{
+    width:25%;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6366f1,#0ea5e9);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:6vw;
+    color:white;
+    box-shadow:0 2% 5% rgba(0,0,0,0.25);
+    overflow:hidden;
+    position:relative;
+}
+.avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:50%;
+}
+
+/* Info */
+.info h2{
+    margin:0;
+    font-size:2vw;
+    color:#0f172a;
+}
+.info p{
+    margin:2% 0;
+    opacity:0.85;
+    font-size:1.2vw;
+}
+
+/* Badges */
+.badges{
+    margin-top:2%;
+}
+.badge{
+    display:inline-block;
+    padding:1% 3%;
+    border-radius:50px;
+    font-size:1vw;
+    font-weight:600;
+    margin-right:2%;
+    transition:0.3s;
+}
+.badge:hover{
+    transform:scale(1.05);
+}
+.active{
+    background:rgba(34,197,94,0.25);
+    color:#14532d;
+}
+.student{
+    background:rgba(99,102,241,0.25);
+    color:#312e81;
+}
+
+/* Sections */
+.sections{
+    display:flex;
+    gap:4%;
+    margin-top:4%;
+}
+
+.card{
+    width:48%;
+    background:rgba(99,102,241,0.05);
+    padding:4%;
+    border-radius:15px;
+    box-shadow:0 1% 3% rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.card:hover{
+    box-shadow:0 2% 5% rgba(0,0,0,0.2);
+}
+.card h3{
+    margin-top:0;
+    font-size:1.5vw;
+}
+
+/* Buttons */
+.edit-btn, .save-btn, .cancel-btn{
+    margin-top:4%;
+    padding:1.5% 6%;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#0ea5e9,#6366f1);
+    color:white;
+    font-size:1.2vw;
+    cursor:pointer;
+    box-shadow:0 1% 3% rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+.cancel-btn{
+    background:linear-gradient(135deg,#ef4444,#b91c1c);
+    margin-left:2%;
+}
+.edit-btn:hover, .save-btn:hover, .cancel-btn:hover{
+    transform:scale(1.05);
+}
+
+/* Modal for editing profile */
+#editModal{
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+#editModal .modal-content{
+    background:white;
+    padding:5%;
+    border-radius:3%;
+    width:80%;
+    max-width:40%;
+    position:relative;
+    animation:fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn{
+    0%{opacity:0; transform:translateY(-20px);}
+    100%{opacity:1; transform:translateY(0);}
+}
+#editModal .close{
+    position:absolute;
+    top:2%;
+    right:3%;
+    cursor:pointer;
+    font-size:2vw;
+}
+
+/* Form inside modal */
+#editForm input, #editForm select{
+    width:100%;
+    padding:2%;
+    margin:2% 0;
+    border-radius:2%;
+    border:1px solid #ccc;
+    font-size:1vw;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:2%;
+    color:#1e293b;
+    font-weight:500;
+    font-size:1vw;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .profile-top{
+        flex-direction:column;
+        text-align:center;
+    }
+    .avatar{
+        width:40%;
+        font-size:10vw;
+    }
+    .sections{
+        flex-direction:column;
+    }
+    .card{
+        width:100%;
+    }
+    .info h2{ font-size:4vw; }
+    .info p{ font-size:3vw; }
+    .badge{ font-size:2.5vw; padding:2% 5%; }
+    .edit-btn, .save-btn, .cancel-btn{ font-size:3vw; padding:3% 6%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>👤 Student Profile</h2>
+    <a href="student-dashboard.html">⬅ Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <!-- Loading -->
+    <div id="loading">
+        Loading profile <i class="fa-solid fa-spinner"></i>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-card" id="profileCard">
+
+        <!-- Profile Top -->
+        <div class="profile-top">
+            <div class="avatar" id="avatarContainer">
+                <i class="fa-solid fa-user" id="defaultAvatar"></i>
+            </div>
+
+            <div class="info" id="profileInfo">
+                <h2 id="studentName"></h2>
+                <p><strong>Student ID:</strong> <span id="studentID"></span></p>
+                <p><strong>Email:</strong> <span id="studentEmail"></span></p>
+                <p><strong>Department:</strong> <span id="studentDept"></span></p>
+
+                <div class="badges">
+                    <span class="badge active">Active</span>
+                    <span class="badge student">Student</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sections">
+            <div class="card">
+                <h3>📘 Library Summary</h3>
+                <p><strong>Books Borrowed:</strong> <span id="booksBorrowed"></span></p>
+                <p><strong>Books Reserved:</strong> <span id="booksReserved"></span></p>
+                <p><strong>Total Fines:</strong> ₹<span id="totalFines"></span></p>
+            </div>
+            <div class="card">
+                <h3>⚙ Account Settings</h3>
+                <p>• Change Password</p>
+                <p>• Notification Preferences</p>
+                <p>• Borrow Limit: <span id="borrowLimit"></span> Books</p>
+            </div>
+        </div>
+
+        <center>
+            <button class="edit-btn" id="editBtn">
+                <i class="fa-solid fa-pen"></i> Edit Profile
+            </button>
+        </center>
+    </div>
+
+</div>
+
+<!-- Edit Profile Modal -->
+<div id="editModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>Edit Profile</h3>
+        <form id="editForm">
+            <label>Profile Photo:</label>
+            <input type="file" id="profilePhoto" accept="image/*">
+
+            <label>Name:</label>
+            <input type="text" id="editName">
+
+            <label>Email:</label>
+            <input type="email" id="editEmail">
+
+            <label>Department:</label>
+            <input type="text" id="editDept">
+
+            <center>
+                <button type="button" class="save-btn" id="saveBtn">Save</button>
+                <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+            </center>
+        </form>
+    </div>
+</div>
+
+<footer>
+© 2025 College Library Management System
+</footer>
+
+<script>
+// Demo: simulate loading from backend
+const studentData = {
+    name: "",
+    id: "",
+    email: "",
+    dept: "",
+    booksBorrowed: 0,
+    booksReserved: 0,
+    totalFines: 0,
+    borrowLimit: 5
+};
+
+setTimeout(() => {
+    // Fill with backend data when ready
+    studentData.name = "Backend Name";
+    studentData.id = "PCE2025";
+    studentData.email = "student@example.com";
+    studentData.dept = "Computer Engineering";
+    studentData.booksBorrowed = 3;
+    studentData.booksReserved = 1;
+    studentData.totalFines = 50;
+
+    document.getElementById('studentName').textContent = studentData.name;
+    document.getElementById('studentID').textContent = studentData.id;
+    document.getElementById('studentEmail').textContent = studentData.email;
+    document.getElementById('studentDept').textContent = studentData.dept;
+    document.getElementById('booksBorrowed').textContent = studentData.booksBorrowed;
+    document.getElementById('booksReserved').textContent = studentData.booksReserved;
+    document.getElementById('totalFines').textContent = studentData.totalFines;
+    document.getElementById('borrowLimit').textContent = studentData.borrowLimit;
+
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('profileCard').style.display = 'block';
+}, 2000); // simulate 2s loading
+
+// Modal logic
+const editBtn = document.getElementById('editBtn');
+const editModal = document.getElementById('editModal');
+const closeModal = document.querySelector('#editModal .close');
+const cancelBtn = document.getElementById('cancelBtn');
+
+editBtn.onclick = () => {
+    document.getElementById('editName').value = studentData.name;
+    document.getElementById('editEmail').value = studentData.email;
+    document.getElementById('editDept').value = studentData.dept;
+    editModal.style.display = 'flex';
+};
+closeModal.onclick = () => editModal.style.display = 'none';
+cancelBtn.onclick = () => editModal.style.display = 'none';
+window.onclick = e => { if(e.target==editModal) editModal.style.display='none'; }
+
+// Save changes
+const saveBtn = document.getElementById('saveBtn');
+saveBtn.onclick = () => {
+    studentData.name = document.getElementById('editName').value;
+    studentData.email = document.getElementById('editEmail').value;
+    studentData.dept = document.getElementById('editDept').value;
+
+    document.getElementById('studentName').textContent = studentData.name;
+    document.getElementById('studentEmail').textContent = studentData.email;
+    document.getElementById('studentDept').textContent = studentData.dept;
+
+    const photoInput = document.getElementById('profilePhoto');
+    if(photoInput.files && photoInput.files[0]){
+        const reader = new FileReader();
+        reader.onload = e => {
+            const avatarContainer = document.getElementById('avatarContainer');
+            avatarContainer.innerHTML = `<img src="${e.target.result}" alt="Profile Photo">`;
+        }
+        reader.readAsDataURL(photoInput.files[0]);
+    }
+
+    editModal.style.display = 'none';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: rgba(255, 255, 224, 0.8);
+        backdrop-filter: blur(5px);
+    }
+
+    .header {
+        position: absolute;
+        top: 20px;
+        width: 100%;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .login-box {
+        width: 360px;
+        padding: 40px 30px;
+        border-radius: 15px;
+        background: white;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        text-align: center;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .login-icon {
+        font-size: 42px;
+        color: #FFA500;
+        margin-bottom: 10px;
+    }
+
+    .login-box h2 {
+        margin-bottom: 25px;
+        font-size: 24px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .input-group {
+        position: relative;
+        margin: 20px 0;
+    }
+
+    .input-group i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #FFA500;
+        font-size: 18px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s;
+        box-sizing: border-box;
+    }
+
+    input:focus {
+        border-color: #FFA500;
+        box-shadow: 0 0 8px rgba(255, 165, 0, 0.4);
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 14px;
+        margin-top: 10px;
+        background-color: #FFA500;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 4px 12px rgba(255, 165, 0, 0.3);
+    }
+
+    .login-btn:hover {
+        background-color: #FF8C00;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(255, 165, 0, 0.4);
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-top: 18px;
+        text-decoration: none;
+        background-color: #555;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background-color: #333;
+    }
+
+    .admin-note {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #666;
+        background-color: #FFF8DC;
+        padding: 10px;
+        border-radius: 6px;
+        border-left: 4px solid #FFA500;
+    }
+
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(-20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <i class="fas fa-user-shield" style="color: #FFA500; margin-right: 10px;"></i>
+    Admin Login
+</div>
+
+<div class="login-box">
+    <div class="login-icon">
+        <i class="fas fa-user-cog"></i>
+    </div>
+    
+    <h2>Administrator Access</h2>
+    
+    <form id="adminLoginForm">
+        <div class="input-group">
+            <i class="fas fa-user-tie"></i>
+            <input type="text" id="adminId" placeholder="Enter Admin ID" required>
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-key"></i>
+            <input type="password" id="adminPassword" placeholder="Enter Admin Password" required>
+        </div>
+        
+        <button type="submit" class="login-btn">
+            <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
+            Admin Login
+        </button>
+    </form>
+    
+    <div class="admin-note">
+        <i class="fas fa-exclamation-circle" style="margin-right: 5px; color: #FFA500;"></i>
+        Restricted access - Administrators only
+    </div>
+    
+    <a class="back-btn" href="index.html">
+        <i class="fas fa-arrow-left" style="margin-right: 8px;"></i>
+        Go Back to Home
+    </a>
+</div>
+
+<script>
+    // List of valid admin credentials
+    const admins = [
+        { id: "admin", pass: "admin123" },
+        { id: "superuser", pass: "super123" }
+    ];
+
+    document.getElementById('adminLoginForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const adminId = document.getElementById('adminId').value.trim();
+        const adminPassword = document.getElementById('adminPassword').value.trim();
+
+        const validAdmin = admins.find(a => a.id === adminId && a.pass === adminPassword);
+
+        if (validAdmin) {
+            alert(`Welcome, ${adminId}! Redirecting to admin dashboard...`);
+            window.location.href = 'admin-dashboard.html'; // Redirect to admin dashboard
+        } else {
+            alert('Invalid Admin ID or Password. Please try again.');
+        }
+    });
+</script>
+
+</body>
+</html>

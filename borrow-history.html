@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borrow History</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#c7f9ff,#e9d5ff);
+    min-height:100vh;
+}
+
+/* Header */
+header{
+    background:linear-gradient(90deg,#0ea5e9,#6366f1);
+    color:white;
+    padding:2% 4%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+/* Title */
+.title{
+    padding:3% 4%;
+}
+
+.title h2{
+    font-size:210%;
+}
+
+/* Glass Container */
+.glass{
+    width:92%;
+    margin:auto;
+    padding:3%;
+    background:rgba(255,255,255,0.28);
+    backdrop-filter:blur(22px);
+    border-radius:25px;
+    box-shadow:0 25px 45px rgba(0,0,0,0.2);
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:2%;
+    text-align:center;
+    font-size:90%;
+}
+
+th{
+    color:#1e3a8a;
+}
+
+tr{
+    transition:0.3s;
+}
+
+tr:hover{
+    background:rgba(99,102,241,0.15);
+    box-shadow:0 0 15px rgba(99,102,241,0.25);
+}
+
+/* Book */
+.book{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-weight:600;
+}
+
+/* Status Badge */
+.badge{
+    padding:6% 16%;
+    border-radius:40px;
+    font-size:70%;
+    font-weight:600;
+}
+
+.active{background:rgba(34,197,94,0.25);color:#166534;}
+.returned{background:rgba(99,102,241,0.25);color:#312e81;}
+.overdue{background:rgba(239,68,68,0.3);color:#7f1d1d;}
+
+/* Progress Ring */
+.ring{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:conic-gradient(#22c55e 0deg,#ddd 0deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75%;
+    font-weight:600;
+    margin:auto;
+}
+
+/* Button */
+.renew{
+    padding:9% 20%;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#06b6d4,#6366f1);
+    color:white;
+    transition:0.3s;
+}
+
+.renew:hover{
+    transform:scale(1.08);
+    box-shadow:0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* Toast */
+.toast{
+    position:fixed;
+    bottom:4%;
+    right:4%;
+    background:#22c55e;
+    color:white;
+    padding:15px 25px;
+    border-radius:12px;
+    display:none;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:2%;
+    margin-top:4%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>📚 Borrow History</h2>
+    <a href="student-dashboard.html">⬅ Back to Dashboard</a>
+</header>
+
+<div class="title">
+    <h2>Your Borrowed Books ✨</h2>
+    <p>Live countdown, progress tracking & renew actions</p>
+</div>
+
+<div class="glass">
+<table>
+<tr>
+<th>Book</th>
+<th>Borrowed</th>
+<th>Due</th>
+<th>Status</th>
+<th>Time Left</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td class="book"><i class="fa-solid fa-book"></i> Clean Code</td>
+<td>01 Mar 2025</td>
+<td id="due1">15 Mar 2025</td>
+<td><span class="badge active">ACTIVE</span></td>
+<td><div class="ring" id="ring1">--</div></td>
+<td><button class="renew" onclick="renewBook()">Renew</button></td>
+</tr>
+
+<tr>
+<td class="book"><i class="fa-solid fa-book"></i> DBMS Concepts</td>
+<td>05 Feb 2025</td>
+<td>20 Feb 2025</td>
+<td><span class="badge overdue">OVERDUE</span></td>
+<td>Overdue</td>
+<td><button class="renew" onclick="renewBook()">Renew</button></td>
+</tr>
+</table>
+</div>
+
+<div class="toast" id="toast">✔ Book renewed successfully!</div>
+
+<footer>
+© 2025 College Library Management System
+</footer>
+
+<script>
+function renewBook(){
+    const toast=document.getElementById("toast");
+    toast.style.display="block";
+    setTimeout(()=>toast.style.display="none",2500);
+}
+
+/* Countdown + Progress Ring */
+function updateCountdown(){
+    const dueDate=new Date(document.getElementById("due1").innerText);
+    const today=new Date();
+    const diff=Math.ceil((dueDate-today)/(1000*60*60*24));
+    const ring=document.getElementById("ring1");
+
+    if(diff<=0){
+        ring.innerText="0 day";
+        ring.style.background="conic-gradient(#ef4444 360deg,#ddd 0deg)";
+    }else{
+        ring.innerText=diff+" days";
+        const percent=(diff/14)*100;
+        ring.style.background=`conic-gradient(#22c55e ${percent*3.6}deg,#ddd 0deg)`;
+    }
+}
+updateCountdown();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard - PCE Library Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-green: #03aeb0;
+            --dark-green: #008080;
+            --navy-blue: #2c3e50;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --text-gray: #7f8c8d;
+            --warning: #f4c507;
+            --danger: #96180a;
+            --success: #27ae60;
+            --purple: #9b59b6;
+            --gold: #f1c40f;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e9f7 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .staff-header {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-img {
+            height: 3.5rem;
+        }
+
+        .staff-info h2 {
+            color: var(--navy-blue);
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .staff-info p {
+            color: #000000;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .back-dashboard-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-dashboard-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .refresh-btn {
+            background: var(--warning) !important;
+            color: #000 !important;
+            border: 2px solid #e0a800 !important;
+        }
+
+        .refresh-btn:hover {
+            background: #e0a800 !important;
+            transform: translateY(-2px);
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.4rem;
+            color: var(--navy-blue);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--danger);
+            color: white;
+            font-size: 0.7rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: var(--navy-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(3, 174, 176, 0.3);
+        }
+
+        .welcome-section h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Stats Grid - Faculty Privileges */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .books-icon { background: linear-gradient(45deg, #3498db, #2980b9); }
+        .clock-icon { background: linear-gradient(45deg, #f1c40f, #f39c12); }
+        .fine-icon { background: linear-gradient(45deg, #e74c3c, #c0392b); }
+        .reserve-icon { background: linear-gradient(45deg, #9b59b6, #8e44ad); }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Quick Actions - Staff Specific */
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--navy-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--primary-green);
+            display: inline-block;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .actions-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .action-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            outline: none;
+        }
+
+        .action-card:hover, .action-card:focus {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .action-card:focus {
+            border: 2px solid var(--primary-green);
+        }
+
+        .action-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .action-card h3 {
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .action-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Faculty Privilege Badge */
+        .faculty-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: #000;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Recent Activity */
+        .activity-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 2.8rem;
+            height: 2.8rem;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.2rem;
+            font-size: 1.2rem;
+            color: var(--primary-green);
+        }
+
+        .activity-details h4 {
+            color: var(--navy-blue);
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .activity-details p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .activity-time {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+            margin-left: auto;
+        }
+
+        /* Notification Modal */
+        .notification-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--primary-green);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-gray);
+        }
+
+        .modal-body {
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .staff-footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-gray);
+            border-top: 1px solid #eee;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-logo {
+            height: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .welcome-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-container {
+                padding: 0 1.5rem;
+            }
+            
+            .header-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-section {
+                padding: 2rem 1.5rem;
+            }
+            
+            .header-container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+            
+            .logout-btn, .back-dashboard-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            
+            .notification-bell {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="staff-header">
+        <div class="header-container">
+            <div class="header-left">
+                <img src="pce-logo.png" alt="PCE Logo" class="logo-img" loading="lazy">
+                <div class="staff-info">
+                    <h2 id="welcomeName">Welcome, Faculty</h2>
+                    <p id="staffDetails">Department | Staff ID: Loading...</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="notification-bell" id="notificationBell" aria-label="View notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-count" id="notificationCount">0</span>
+                </div>
+                <button class="back-dashboard-btn refresh-btn" onclick="refreshDashboardStats()" 
+                        aria-label="Refresh statistics" title="Update statistics from latest changes">
+                    <i class="fas fa-sync-alt"></i> Refresh Stats
+                </button>
+                <button class="logout-btn" onclick="logout()" aria-label="Logout from dashboard">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard-container">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1 id="dashboardTitle">Faculty Dashboard</h1>
+            <p id="dashboardSubtitle">Access research materials, manage academic resources, and enjoy faculty privileges</p>
+        </section>
+
+        <!-- Quick Stats with Faculty Privileges -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-number" id="booksBorrowed">0</div>
+                        <div class="stat-label">Books Borrowed</div>
+                    </div>
+                    <div class="stat-icon books-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                </div>
+                <p style="color: var(--text-gray); font-size: 0.9rem;"><strong>Faculty Privilege:</strong> Extended loan period: 60 days</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-number" id="dueSoon">0</div>
+                        <div class="stat-label">Due Soon (< 7 days)</div>
+                    </div>
+                    <div class="stat-icon clock-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                </div>
+                <p style="color: var(--warning); font-size: 0.9rem; font-weight: 500;" id="renewStatus">Auto-renewal available</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-header">
+                    <div>
+                        <div class="stat-number" id="totalFines">₹0</div>
+                        <div class="stat-label">Total Fines</div>
+                    </div>
+                    <div class="stat-icon fine-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                </div>
+                <p style="color: var(--success); font-size: 0.9rem; font-weight: 500;"><strong>Faculty Benefit:</strong> 50% fine waiver</p>
+            </div>
+        </div>
+
+        <!-- Quick Actions - Faculty Specific -->
+        <h2 class="section-title">Faculty Quick Actions</h2>
+        <div class="actions-grid">
+            <div class="action-card" tabindex="0" role="button" onclick="navigateTo('staff-borrow-history.html')">
+                <div class="action-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>Borrow History</h3>
+                <p>View your borrowed books with extended loan period</p>
+                <div class="faculty-badge">Faculty Privilege</div>
+            </div>
+
+            <div class="action-card" tabindex="0" role="button" onclick="navigateTo('staff-fines.html')">
+                <div class="action-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3>Fines & Waivers</h3>
+                <p>Check fines with faculty discount benefits</p>
+                <div class="faculty-badge">50% Waiver</div>
+            </div>
+
+            <div class="action-card" tabindex="0" role="button" onclick="navigateTo('staff-profile.html')">
+                <div class="action-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Faculty Profile</h3>
+                <p>Academic profile with research interests</p>
+                <div class="faculty-badge">Academic</div>
+            </div>
+
+            <div class="action-card" tabindex="0" role="button" onclick="navigateTo('staff-search-books.html')">
+                <div class="action-icon">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+                <h3>Advanced Search</h3>
+                <p>Search across all academic resources</p>
+                <div class="faculty-badge">Premium Access</div>
+            </div>
+
+            <div class="action-card" tabindex="0" role="button" onclick="navigateTo('staff-reserve-book.html')">
+                <div class="action-icon">
+                    <i class="fas fa-book-medical"></i>
+                </div>
+                <h3>Priority Reservation</h3>
+                <p>Reserve books with faculty priority</p>
+                <div class="faculty-badge">Priority</div>
+            </div>
+        </div>
+
+        <!-- Recent Academic Activity -->
+        <div class="activity-section">
+            <h2 class="section-title">Recent Academic Activity</h2>
+            <ul class="activity-list" id="activityList">
+                <li class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-spinner fa-spin"></i>
+                    </div>
+                    <div class="activity-details">
+                        <h4>Loading your activities...</h4>
+                        <p>Please wait while we fetch your data</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Notification Modal -->
+    <div class="notification-modal" id="notificationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📢 Faculty Notifications</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="notificationContent">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="staff-footer">
+        <div>
+            <img src="pce-logo.png" alt="PCE Logo" class="footer-logo" loading="lazy">
+            <p>© 2025 PCE Library Portal - Faculty Access</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                Research Support: research-support@pce.edu | Faculty Helpdesk: (022) 2745 5678
+            </p>
+            <p style="font-size: 0.85rem; color: #95a5a6; margin-top: 0.5rem;">
+                <i class="fas fa-shield-alt"></i> Secure Faculty Portal | Premium Academic Access
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // === SHARED DATA FOR ALL STAFF PAGES ===
+        const SHARED_STAFF_DATA = {
+            booksBorrowed: 5,
+            dueSoon: 2,
+            totalFines: 855,
+            lastUpdated: Date.now()
+        };
+
+        function saveSharedData() {
+            sessionStorage.setItem('sharedStaffData', JSON.stringify(SHARED_STAFF_DATA));
+        }
+
+        function loadSharedData() {
+            const saved = sessionStorage.getItem('sharedStaffData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                Object.assign(SHARED_STAFF_DATA, data);
+            }
+        }
+
+        // === BOOK DATABASE ===
+        const BOOK_CATALOG = [
+            {
+                id: 1,
+                title: "Artificial Intelligence: A Modern Approach",
+                author: "Stuart Russell, Peter Norvig",
+                isbn: "978-0134610993",
+                category: "Computer Science",
+                year: 2020,
+                rating: 4.7,
+                ratingCount: 342,
+                image: "https://images.unsplash.com/photo-1555255707-c07966088b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "The leading textbook in artificial intelligence. Used in over 1400 universities worldwide.",
+                availability: "available",
+                copies: 5,
+                availableCopies: 3,
+                tags: ["AI", "Machine Learning", "Textbook"],
+                facultyAccess: true,
+                extendedLoan: true
+            },
+            {
+                id: 2,
+                title: "Introduction to Algorithms",
+                author: "Thomas H. Cormen, Charles E. Leiserson",
+                isbn: "978-0262033848",
+                category: "Computer Science",
+                year: 2009,
+                rating: 4.8,
+                ratingCount: 512,
+                image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Comprehensive coverage of algorithms with mathematical rigor.",
+                availability: "available",
+                copies: 8,
+                availableCopies: 2,
+                tags: ["Algorithms", "Data Structures", "Reference"],
+                facultyAccess: true,
+                extendedLoan: true
+            },
+            {
+                id: 3,
+                title: "Digital Signal Processing",
+                author: "John G. Proakis, Dimitris K. Manolakis",
+                isbn: "978-0131873742",
+                category: "Electronics",
+                year: 2006,
+                rating: 4.5,
+                ratingCount: 189,
+                image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Classic textbook on digital signal processing techniques.",
+                availability: "unavailable",
+                copies: 4,
+                availableCopies: 0,
+                tags: ["DSP", "Signal Processing", "Textbook"],
+                facultyAccess: true,
+                extendedLoan: true
+            },
+            {
+                id: 4,
+                title: "Machine Learning Yearning",
+                author: "Andrew Ng",
+                isbn: "978-1732261709",
+                category: "Computer Science",
+                year: 2022,
+                rating: 4.9,
+                ratingCount: 421,
+                image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Technical strategy for AI projects by one of the world's most famous AI experts.",
+                availability: "available",
+                copies: 6,
+                availableCopies: 4,
+                tags: ["Machine Learning", "AI", "Research"],
+                facultyAccess: true,
+                extendedLoan: true
+            },
+            {
+                id: 5,
+                title: "Computer Networks",
+                author: "Andrew S. Tanenbaum",
+                isbn: "978-0132126953",
+                category: "Computer Science",
+                year: 2010,
+                rating: 4.6,
+                ratingCount: 278,
+                image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Comprehensive introduction to computer networks and protocols.",
+                availability: "low-stock",
+                copies: 3,
+                availableCopies: 1,
+                tags: ["Networking", "Protocols", "Textbook"],
+                facultyAccess: true,
+                extendedLoan: true
+            },
+            {
+                id: 6,
+                title: "The Elements of Statistical Learning",
+                author: "Trevor Hastie, Robert Tibshirani",
+                isbn: "978-0387848570",
+                category: "Research",
+                year: 2017,
+                rating: 4.8,
+                ratingCount: 356,
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Comprehensive overview of statistical learning methods.",
+                availability: "available",
+                copies: 7,
+                availableCopies: 5,
+                tags: ["Statistics", "Machine Learning", "Research"],
+                facultyAccess: true,
+                extendedLoan: true
+            },
+            {
+                id: 7,
+                title: "VLSI Design",
+                author: "M. Michael Vai",
+                isbn: "978-0849318764",
+                category: "Electronics",
+                year: 2001,
+                rating: 4.3,
+                ratingCount: 124,
+                image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Comprehensive guide to VLSI design principles and practices.",
+                availability: "available",
+                copies: 5,
+                availableCopies: 3,
+                tags: ["VLSI", "Electronics", "Design"],
+                facultyAccess: true,
+                extendedLoan: true
+            },
+            {
+                id: 8,
+                title: "Database System Concepts",
+                author: "Abraham Silberschatz, Henry F. Korth",
+                isbn: "978-0078022159",
+                category: "Computer Science",
+                year: 2019,
+                rating: 4.6,
+                ratingCount: 298,
+                image: "https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                description: "Classic textbook for introductory database courses.",
+                availability: "unavailable",
+                copies: 6,
+                availableCopies: 0,
+                tags: ["Databases", "SQL", "Textbook"],
+                facultyAccess: true,
+                extendedLoan: true
+            }
+        ];
+
+        const FACULTY_DATABASE = {
+            "PCE001": {
+                name: "Faculty Name",
+                department: "Computer Engineering",
+                staffId: "PCE-FAC-2023",
+                designation: "Professor",
+                booksBorrowed: 5,
+                dueSoon: 2,
+                totalFines: 0,
+                activities: [
+                    { icon: "book", title: "Borrowed 'Advanced Machine Learning'", description: "Research reference book", time: "3 days ago" },
+                    { icon: "newspaper", title: "Accessed IEEE Journal", description: "'Transactions on AI Research'", time: "1 day ago" },
+                    { icon: "file-alt", title: "Uploaded research paper", description: "'AI in Healthcare Systems'", time: "1 week ago" },
+                    { icon: "star", title: "Recommended books", description: "5 new titles for library", time: "2 weeks ago" }
+                ],
+                notifications: 4,
+                privileges: {
+                    loanPeriod: "60 days",
+                    fineWaiver: "50%",
+                    priorityReservation: true,
+                    researchDatabase: true
+                }
+            }
+        };
+
+        // Check login status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = sessionStorage.getItem('isStaffLoggedIn');
+            const staffId = sessionStorage.getItem('staffId');
+            
+            if (!isLoggedIn || !staffId) {
+                alert("Please login as staff first!");
+                window.location.href = "staff-login.html";
+                return;
+            }
+            
+            loadFacultyDashboard(staffId);
+        });
+
+        // Load faculty-specific dashboard data
+        function loadFacultyDashboard(staffId) {
+            const facultyData = FACULTY_DATABASE[staffId] || FACULTY_DATABASE["PCE001"];
+            
+            document.getElementById('welcomeName').textContent = `Welcome, ${facultyData.name}`;
+            document.getElementById('staffDetails').textContent = `${facultyData.designation}, ${facultyData.department} | Staff ID: ${facultyData.staffId}`;
+            
+            // Load shared data first
+            loadSharedData();
+
+            // Update stats from SHARED DATA
+            document.getElementById('booksBorrowed').textContent = SHARED_STAFF_DATA.booksBorrowed;
+            document.getElementById('dueSoon').textContent = SHARED_STAFF_DATA.dueSoon;
+            document.getElementById('totalFines').textContent = 
+                SHARED_STAFF_DATA.totalFines > 0 ? `₹${SHARED_STAFF_DATA.totalFines}` : '₹0';
+
+            // Update dynamic text
+            const dueSoonCount = SHARED_STAFF_DATA.dueSoon;
+            document.getElementById('renewStatus').textContent = 
+                dueSoonCount > 0 ? `${dueSoonCount} book(s) due soon - Auto-renewal available` : 'No books due soon';
+            
+            document.getElementById('notificationCount').textContent = facultyData.notifications;
+            
+            // Load activities
+            setTimeout(() => {
+                const activityList = document.getElementById('activityList');
+                activityList.innerHTML = '';
+                
+                facultyData.activities.forEach(activity => {
+                    const li = document.createElement('li');
+                    li.className = 'activity-item';
+                    
+                    const iconMap = {
+                        'book': 'fas fa-book',
+                        'newspaper': 'fas fa-newspaper',
+                        'user-graduate': 'fas fa-user-graduate',
+                        'file-alt': 'fas fa-file-alt',
+                        'star': 'fas fa-star',
+                        'money-bill-wave': 'fas fa-money-bill-wave',
+                        'users': 'fas fa-users',
+                        'graduation-cap': 'fas fa-graduation-cap',
+                        'book-medical': 'fas fa-book-medical'
+                    };
+                    
+                    li.innerHTML = `
+                        <div class="activity-icon">
+                            <i class="${iconMap[activity.icon] || 'fas fa-info-circle'}"></i>
+                        </div>
+                        <div class="activity-details">
+                            <h4>${activity.title}</h4>
+                            <p>${activity.description}</p>
+                        </div>
+                        <span class="activity-time">${activity.time}</span>
+                    `;
+                    
+                    activityList.appendChild(li);
+                });
+            }, 300);
+            
+            document.title = `${facultyData.name} - Faculty Dashboard`;
+            setupNotificationHandler(facultyData);
+        }
+
+        // Setup notification handler with modal
+        function setupNotificationHandler(facultyData) {
+            const notificationBell = document.getElementById('notificationBell');
+            const modal = document.getElementById('notificationModal');
+            const closeBtn = document.querySelector('.close-modal');
+            const content = document.getElementById('notificationContent');
+            
+            if (notificationBell) {
+                notificationBell.onclick = function() {
+                    let notificationText = `<p><strong>You have ${facultyData.notifications} notification(s):</strong></p>`;
+                    
+                    if (facultyData.dueSoon > 0) {
+                        notificationText += `<p>📚 <strong>Due Soon:</strong> ${facultyData.dueSoon} book(s) (Faculty: 7-day notice)</p>`;
+                    }
+                    notificationText += `<p>📄 <strong>New Research:</strong> Papers in ${facultyData.department}</p>`;
+                    notificationText += `<p>🗄️ <strong>Database Update:</strong> Journal database updated</p>`;
+                    
+                    content.innerHTML = notificationText;
+                    modal.style.display = 'flex';
+                };
+            }
+            
+            // Close modal when clicking X
+            closeBtn.onclick = function() {
+                modal.style.display = 'none';
+            };
+            
+            // Close modal when clicking outside
+            window.onclick = function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            };
+        }
+
+        // Navigation function
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm("Are you sure you want to logout?")) {
+                sessionStorage.removeItem('isStaffLoggedIn');
+                sessionStorage.removeItem('staffId');
+                sessionStorage.removeItem('staffName');
+                sessionStorage.removeItem('staffDepartment');
+                
+                alert("Logged out successfully. Redirecting to homepage.");
+                window.location.href = "index.html";
+            }
+        }
+
+        // Refresh function
+        function refreshDashboardStats() {
+            loadSharedData();
+            
+            document.getElementById('booksBorrowed').textContent = SHARED_STAFF_DATA.booksBorrowed;
+            document.getElementById('dueSoon').textContent = SHARED_STAFF_DATA.dueSoon;
+            document.getElementById('totalFines').textContent = 
+                SHARED_STAFF_DATA.totalFines > 0 ? `₹${SHARED_STAFF_DATA.totalFines}` : '₹0';
+            
+            const dueSoonCount = SHARED_STAFF_DATA.dueSoon;
+            document.getElementById('renewStatus').textContent = 
+                dueSoonCount > 0 ? `${dueSoonCount} book(s) due soon - Auto-renewal available` : 'No books due soon';
+            
+            alert('✅ Stats refreshed from latest changes!');
+        }
+
+        // Setup hover effects
+        setTimeout(() => {
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            document.querySelectorAll('.action-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-8px)';
+                    }, 150);
+                });
+            });
+        }, 1000);
+    </script>
+</body>
+</html>

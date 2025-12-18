@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Profile - PCE Library Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-green: #03aeb0;
+            --dark-green: #008080;
+            --navy-blue: #2c3e50;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --text-gray: #7f8c8d;
+            --warning: #f4c507;
+            --danger: #96180a;
+            --success: #27ae60;
+            --purple: #9b59b6;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e9f7 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .staff-header {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-img {
+            height: 3.5rem;
+        }
+
+        .staff-info h2 {
+            color: var(--navy-blue);
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .staff-info p {
+            color: #000000;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .back-dashboard-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-dashboard-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: var(--navy-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(3, 174, 176, 0.3);
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Profile Container */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Profile Sidebar */
+        .profile-sidebar {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 5px solid var(--light-gray);
+            position: relative;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-avatar-upload {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--primary-green);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .profile-avatar-upload:hover {
+            background: var(--dark-green);
+            transform: scale(1.1);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-title {
+            color: var(--primary-green);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-tag {
+            background: var(--light-gray);
+            color: var(--navy-blue);
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .profile-tag.faculty {
+            background: #e8f4f8;
+            color: var(--primary-green);
+        }
+
+        .profile-tag.active {
+            background: #d4edda;
+            color: var(--success);
+        }
+
+        .profile-tag.research {
+            background: #e8eaf6;
+            color: var(--purple);
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--navy-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Profile Content */
+        .profile-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .profile-section {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--navy-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary-green);
+        }
+
+        /* Personal Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            color: var(--navy-blue);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+
+        /* Research Interests */
+        .research-interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .research-tag {
+            background: #e8f4f8;
+            color: var(--navy-blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Library Summary */
+        .library-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .summary-card {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .summary-card h4 {
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-card .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Account Settings */
+        .settings-list {
+            list-style: none;
+        }
+
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h4 {
+            color: var(--navy-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .setting-info p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .setting-action {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .setting-btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 0.4rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .change-btn {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .change-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .toggle-btn {
+            background: var(--navy-blue);
+            color: white;
+        }
+
+        .toggle-btn:hover {
+            background: #1a252f;
+            transform: translateY(-2px);
+        }
+
+        /* Edit Profile Section */
+        .edit-section {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--navy-blue);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(3, 174, 176, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        .save-btn, .cancel-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .save-btn {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .cancel-btn {
+            background: var(--light-gray);
+            color: var(--navy-blue);
+            border: 2px solid #e0e0e0;
+        }
+
+        .cancel-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .staff-footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-gray);
+            border-top: 1px solid #eee;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer-logo {
+            height: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal for Image Upload */
+        .upload-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .main-container {
+                padding: 0 1.5rem;
+            }
+            
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-sidebar {
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .save-btn, .cancel-btn {
+                width: 100%;
+            }
+            
+            .library-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .library-summary {
+                grid-template-columns: 1fr;
+            }
+            
+            .setting-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .setting-action {
+                width: 100%;
+            }
+            
+            .setting-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="staff-header">
+        <div class="header-container">
+            <div class="header-left">
+                <img src="pce-logo.png" alt="PCE Logo" class="logo-img" loading="lazy">
+                <div class="staff-info">
+                    <h2 id="welcomeName">Welcome, Faculty Name</h2>
+                    <p id="staffDetails">Department | Staff ID: Loading...</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="back-dashboard-btn" onclick="navigateTo('staff-dashboard.html')">
+                    <i class="fas fa-tachometer-alt"></i> Back to Dashboard
+                </button>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>Faculty Academic Profile</h1>
+            <p>Manage your academic information, research interests, and library preferences</p>
+        </section>
+
+        <!-- Profile Container -->
+        <div class="profile-container">
+            <!-- Profile Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                         alt="Faculty Profile" id="profileImage">
+                    <div class="profile-avatar-upload" onclick="openImageUpload()">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                
+                <h2 class="profile-name" id="profileName">Faculty Name</h2>
+                <p class="profile-title" id="profileTitle">Professor, Computer Engineering</p>
+                
+                <div class="profile-tags">
+                    <span class="profile-tag faculty">Faculty</span>
+                    <span class="profile-tag active">Active</span>
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="statBooks">5</div>
+                        <div class="stat-label">Books Borrowed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="statReserved">2</div>
+                        <div class="stat-label">Books Reserved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="statFines">₹0</div>
+                        <div class="stat-label">Total Fines</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="statPapers">12</div>
+                        <div class="stat-label">Research Papers</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="profile-content">
+                <!-- Personal Information -->
+                <div class="profile-section">
+                    <h3 class="section-title"><i class="fas fa-user-tie"></i> Personal Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">Staff ID</div>
+                            <div class="info-value" id="infoStaffId">PCE-FAC-2023</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Full Name</div>
+                            <div class="info-value" id="infoFullName">Faculty Name</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Email Address</div>
+                            <div class="info-value" id="infoEmail">faculty@pce.edu</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Department</div>
+                            <div class="info-value" id="infoDepartment">Computer Engineering</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Designation</div>
+                            <div class="info-value" id="infoDesignation">Professor</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Joining Date</div>
+                            <div class="info-value" id="infoJoining">August 15, 2015</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Research Interests -->
+                <div class="profile-section">
+                    <h3 class="section-title"><i class="fas fa-flask"></i> Research Interests</h3>
+                    <div class="research-interests" id="researchInterests">
+                        <span class="research-tag"><i class="fas fa-shield-alt"></i> Cybersecurity</span>
+                        <span class="research-tag"><i class="fas fa-network-wired"></i> Computer Networks</span>
+                    </div>
+                </div>
+
+                <!-- Library Summary -->
+                <div class="profile-section">
+                    <h3 class="section-title"><i class="fas fa-book-reader"></i> Library Summary</h3>
+                    <div class="library-summary">
+                        <div class="summary-card">
+                            <h4>Current Loans</h4>
+                            <div class="number" id="currentLoans">5</div>
+                            <p>Active borrowings</p>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Reservations</h4>
+                            <div class="number" id="reservationsCount">2</div>
+                            <p>Books in queue</p>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Borrow Limit</h4>
+                            <div class="number" id="borrowLimit">10</div>
+                            <p>Faculty privilege</p>
+                        </div>
+                        <div class="summary-card">
+                            <h4>Loan Period</h4>
+                            <div class="number" id="loanPeriod">60</div>
+                            <p>Days (Faculty)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Settings -->
+                <div class="profile-section">
+                    <h3 class="section-title"><i class="fas fa-cog"></i> Account Settings</h3>
+                    <ul class="settings-list">
+                        <li class="setting-item">
+                            <div class="setting-info">
+                                <h4>Change Password</h4>
+                                <p>Update your login password</p>
+                            </div>
+                            <div class="setting-action">
+                                <button class="setting-btn change-btn" onclick="changePassword()">
+                                    <i class="fas fa-key"></i> Change
+                                </button>
+                            </div>
+                        </li>
+                        <li class="setting-item">
+                            <div class="setting-info">
+                                <h4>Notification Preferences</h4>
+                                <p>Manage email and notification settings</p>
+                            </div>
+                            <div class="setting-action">
+                                <button class="setting-btn toggle-btn" onclick="toggleNotifications()">
+                                    <i class="fas fa-bell"></i> Manage
+                                </button>
+                            </div>
+                        </li>
+                        <li class="setting-item">
+                            <div class="setting-info">
+                                <h4>Borrow Limit</h4>
+                                <p>Current limit: 10 books (Faculty)</p>
+                            </div>
+                            <div class="setting-action">
+                                <button class="setting-btn toggle-btn" style="background: var(--text-gray);" disabled>
+                                    <i class="fas fa-info-circle"></i> Faculty Privilege
+                                </button>
+                            </div>
+                        </li>
+                        <li class="setting-item">
+                            <div class="setting-info">
+                                <h4>Fine Waiver Status</h4>
+                                <p>50% waiver active (Faculty Benefit)</p>
+                            </div>
+                            <div class="setting-action">
+                                <button class="setting-btn toggle-btn" style="background: var(--success);" disabled>
+                                    <i class="fas fa-check-circle"></i> Active
+                                </button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Profile Section -->
+        <div class="edit-section" id="editSection" style="display: none;">
+            <h3 class="section-title"><i class="fas fa-edit"></i> Edit Profile</h3>
+            <form id="editProfileForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input type="text" id="editName" class="form-control" value="Faculty Name">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email Address</label>
+                        <input type="email" id="editEmail" class="form-control" value="faculty@pce.edu">
+                    </div>
+                    <div class="form-group">
+                        <label for="editDepartment">Department</label>
+                        <select id="editDepartment" class="form-control">
+                            <option value="Computer Engineering" selected>Computer Engineering</option>
+                            <option value="Electronics Engineering">Electronics Engineering</option>
+                            <option value="Mechanical Engineering">Mechanical Engineering</option>
+                            <option value="Civil Engineering">Civil Engineering</option>
+                            <option value="Library Staff">Library Staff</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDesignation">Designation</label>
+                        <select id="editDesignation" class="form-control">
+                            <option value="Professor" selected>Professor</option>
+                            <option value="Associate Professor">Associate Professor</option>
+                            <option value="Assistant Professor">Assistant Professor</option>
+                            <option value="Lecturer">Lecturer</option>
+                            <option value="Library Assistant">Library Assistant</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editResearch">Research Interests (comma separated)</label>
+                        <textarea id="editResearch" class="form-control" rows="3">Artificial Intelligence, Machine Learning, Cybersecurity, Computer Networks, Big Data Analytics, IoT Systems</textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" onclick="cancelEdit()">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Edit Profile Button -->
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <button class="save-btn" onclick="toggleEditSection()" id="editToggleBtn" style="padding: 1rem 3rem; font-size: 1.1rem;">
+                <i class="fas fa-edit"></i> Edit Profile
+            </button>
+        </div>
+    </main>
+
+    <!-- Image Upload Modal -->
+    <div class="upload-modal" id="uploadModal">
+        <div class="modal-content">
+            <h3 style="color: var(--navy-blue); margin-bottom: 1.5rem;"><i class="fas fa-camera"></i> Upload Profile Picture</h3>
+            <div style="border: 2px dashed #ddd; padding: 2rem; text-align: center; border-radius: 0.5rem; margin-bottom: 1.5rem;">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: var(--text-gray); margin-bottom: 1rem;"></i>
+                <p style="color: var(--text-gray); margin-bottom: 1rem;">Drag & drop your image here, or click to browse</p>
+                <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                <button onclick="document.getElementById('imageUpload').click()" class="setting-btn change-btn" style="margin-bottom: 1rem;">
+                    <i class="fas fa-folder-open"></i> Choose File
+                </button>
+                <p id="fileName" style="font-size: 0.9rem; color: var(--text-gray);"></p>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                <button class="cancel-btn" onclick="closeUploadModal()">
+                    Cancel
+                </button>
+                <button class="save-btn" onclick="uploadImage()">
+                    <i class="fas fa-upload"></i> Upload
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="staff-footer">
+        <div>
+            <img src="pce-logo.png" alt="PCE Logo" class="footer-logo" loading="lazy">
+            <p>© 2025 PCE Library Portal - Faculty Profile</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                Profile updates: profile-support@pce.edu | Phone: (022) 2745 5680
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Faculty profile data
+        const FACULTY_PROFILE_DATA = {
+            "PCE001": {
+                name: "Faculty Name",
+                email: "faculty@pce.edu",
+                department: "Computer Engineering",
+                designation: "Professor",
+                staffId: "PCE-FAC-2023",
+                joiningDate: "August 15, 2015",
+                researchInterests: ["Cybersecurity", "Computer Networks"],
+                booksBorrowed: 5,
+                booksReserved: 2,
+                totalFines: 0,
+                researchPapers: 12,
+                currentLoans: 5,
+                borrowLimit: 10,
+                loanPeriod: 60,
+                imageUrl: "https://cdn.pixabay.com/photo/2023/02/18/11/00/icon-7797704_640.png"
+            }
+        };
+
+        // Check login status
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = sessionStorage.getItem('isStaffLoggedIn');
+            const staffId = sessionStorage.getItem('staffId');
+            
+            if (!isLoggedIn || !staffId) {
+                alert("Please login as staff first!");
+                window.location.href = "staff-login.html";
+                return;
+            }
+            
+            // Load faculty profile
+            loadFacultyProfile(staffId);
+            
+            // Setup form submission
+            document.getElementById('editProfileForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveProfileChanges(staffId);
+            });
+        });
+
+        // Load faculty profile
+        function loadFacultyProfile(staffId) {
+            const profile = FACULTY_PROFILE_DATA[staffId] || FACULTY_PROFILE_DATA["PCE001"];
+            
+            // Update header
+            document.getElementById('welcomeName').textContent = `Welcome, ${profile.name.split(' ').slice(-1)[0]}`;
+            document.getElementById('staffDetails').textContent = `${profile.department} | Staff ID: ${profile.staffId}`;
+            
+            // Update profile sidebar
+            document.getElementById('profileImage').src = profile.imageUrl;
+            document.getElementById('profileName').textContent = profile.name;
+            document.getElementById('profileTitle').textContent = `${profile.designation}, ${profile.department}`;
+            document.getElementById('statBooks').textContent = profile.booksBorrowed;
+            document.getElementById('statReserved').textContent = profile.booksReserved;
+            document.getElementById('statFines').textContent = profile.totalFines > 0 ? `₹${profile.totalFines}` : '₹0';
+            document.getElementById('statPapers').textContent = profile.researchPapers;
+            
+            // Update personal info
+            document.getElementById('infoStaffId').textContent = profile.staffId;
+            document.getElementById('infoFullName').textContent = profile.name;
+            document.getElementById('infoEmail').textContent = profile.email;
+            document.getElementById('infoDepartment').textContent = profile.department;
+            document.getElementById('infoDesignation').textContent = profile.designation;
+            document.getElementById('infoJoining').textContent = profile.joiningDate;
+            
+            // Update research interests
+            const researchContainer = document.getElementById('researchInterests');
+            researchContainer.innerHTML = '';
+            profile.researchInterests.forEach(interest => {
+                const iconMap = {
+                    'Artificial Intelligence': 'fa-robot',
+                    'Machine Learning': 'fa-brain',
+                    'Cybersecurity': 'fa-shield-alt',
+                    'Computer Networks': 'fa-network-wired',
+                    'Big Data Analytics': 'fa-database',
+                    'IoT Systems': 'fa-mobile-alt',
+                    'VLSI Design': 'fa-microchip',
+                    'Embedded Systems': 'fa-cogs',
+                    'Signal Processing': 'fa-wave-square',
+                    'Wireless Communication': 'fa-wifi'
+                };
+                
+                const icon = iconMap[interest] || 'fa-flask';
+                const tag = document.createElement('span');
+                tag.className = 'research-tag';
+                tag.innerHTML = `<i class="fas ${icon}"></i> ${interest}`;
+                researchContainer.appendChild(tag);
+            });
+            
+            // Update library summary
+            document.getElementById('currentLoans').textContent = profile.currentLoans;
+            document.getElementById('reservationsCount').textContent = profile.booksReserved;
+            document.getElementById('borrowLimit').textContent = profile.borrowLimit;
+            document.getElementById('loanPeriod').textContent = profile.loanPeriod;
+            
+            // Update edit form
+            document.getElementById('editName').value = profile.name;
+            document.getElementById('editEmail').value = profile.email;
+            document.getElementById('editDepartment').value = profile.department;
+            document.getElementById('editDesignation').value = profile.designation;
+            document.getElementById('editResearch').value = profile.researchInterests.join(', ');
+        }
+
+        // Toggle edit section
+        function toggleEditSection() {
+            const editSection = document.getElementById('editSection');
+            const toggleBtn = document.getElementById('editToggleBtn');
+            
+            if (editSection.style.display === 'none') {
+                editSection.style.display = 'block';
+                toggleBtn.innerHTML = '<i class="fas fa-times"></i> Cancel Editing';
+                toggleBtn.style.background = 'var(--text-gray)';
+            } else {
+                editSection.style.display = 'none';
+                toggleBtn.innerHTML = '<i class="fas fa-edit"></i> Edit Profile';
+                toggleBtn.style.background = 'var(--primary-green)';
+            }
+        }
+
+        // Cancel editing
+        function cancelEdit() {
+            toggleEditSection();
+            // Reload original data
+            const staffId = sessionStorage.getItem('staffId');
+            loadFacultyProfile(staffId);
+        }
+
+        // Save profile changes
+        function saveProfileChanges(staffId) {
+            const name = document.getElementById('editName').value;
+            const email = document.getElementById('editEmail').value;
+            const department = document.getElementById('editDepartment').value;
+            const designation = document.getElementById('editDesignation').value;
+            const research = document.getElementById('editResearch').value;
+            
+            // Validate
+            if (!name || !email || !department || !designation) {
+                alert("Please fill in all required fields!");
+                return;
+            }
+            
+            if (confirm("Save profile changes?")) {
+                // In real app, send to server
+                alert("Profile updated successfully!\n\nChanges saved. The page will refresh.");
+                toggleEditSection();
+                
+                // Update session storage
+                sessionStorage.setItem('staffName', name);
+                sessionStorage.setItem('staffDepartment', department);
+                
+                // Reload profile
+                loadFacultyProfile(staffId);
+            }
+        }
+
+        // Open image upload modal
+        function openImageUpload() {
+            document.getElementById('uploadModal').style.display = 'flex';
+            document.getElementById('fileName').textContent = '';
+        }
+
+        // Close upload modal
+        function closeUploadModal() {
+            document.getElementById('uploadModal').style.display = 'none';
+        }
+
+        // Upload image
+        function uploadImage() {
+            const fileInput = document.getElementById('imageUpload');
+            if (!fileInput.files[0]) {
+                alert("Please select an image first!");
+                return;
+            }
+            
+            const fileName = fileInput.files[0].name;
+            alert(`Image "${fileName}" selected.\n\nIn a real application, this would upload to the server. For demo, we'll simulate upload.`);
+            
+            // Simulate upload
+            setTimeout(() => {
+                alert("Profile picture updated successfully!");
+                closeUploadModal();
+                // In real app, update image src with new URL
+            }, 1000);
+        }
+
+        // Setup file input display
+        document.getElementById('imageUpload').addEventListener('change', function(e) {
+            const fileName = e.target.files[0] ? e.target.files[0].name : '';
+            document.getElementById('fileName').textContent = fileName ? `Selected: ${fileName}` : '';
+        });
+
+        // Change password
+        function changePassword() {
+            const oldPass = prompt("Enter current password:");
+            if (!oldPass) return;
+            
+            const newPass = prompt("Enter new password (min 8 characters):");
+            if (!newPass || newPass.length < 8) {
+                alert("Password must be at least 8 characters!");
+                return;
+            }
+            
+            const confirmPass = prompt("Confirm new password:");
+            if (newPass !== confirmPass) {
+                alert("Passwords don't match!");
+                return;
+            }
+            
+            if (confirm("Change password?")) {
+                alert("Password changed successfully!");
+            }
+        }
+
+        // Toggle notifications
+        function toggleNotifications() {
+            alert("Notification settings would open here.\n\nYou can configure:\n- Due date reminders\n- New book alerts\n- Research paper notifications\n- System announcements");
+        }
+
+        // Navigation function
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm("Are you sure you want to logout?")) {
+                sessionStorage.removeItem('isStaffLoggedIn');
+                sessionStorage.removeItem('staffId');
+                sessionStorage.removeItem('staffName');
+                sessionStorage.removeItem('staffDepartment');
+                alert("Logged out successfully.");
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>

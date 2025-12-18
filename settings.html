@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Settings | PCE Library</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fb;
+}
+
+/* ===== LAYOUT ===== */
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #003366, #001f3f);
+    color: white;
+    padding: 30px 20px;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: white;
+    border-radius: 10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.15);
+}
+
+/* ===== MAIN ===== */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    color: #003366;
+}
+
+/* ===== SETTINGS CARDS ===== */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    color: #003366;
+    margin-bottom: 20px;
+}
+
+/* ===== FORM ===== */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: #003366;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #002244;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 900px) {
+    .sidebar { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>PCE Admin</h2>
+        <a href="admin-dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+        <a href="user-management.html"><i class="fas fa-users"></i> User Management</a>
+        <a href="library-data.html"><i class="fas fa-book"></i> Library Data</a>
+        <a href="roles.html"><i class="fas fa-shield-alt"></i> Roles & Permissions</a>
+        <a href="backup.html"><i class="fas fa-database"></i> Backup / Restore</a>
+        <a href="settings.html" class="active"><i class="fas fa-cog"></i> System Settings</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h1>System Settings</h1>
+        </div>
+
+        <div class="settings-grid">
+
+            <!-- GENERAL SETTINGS -->
+            <div class="card">
+                <h3><i class="fas fa-sliders-h"></i> General Settings</h3>
+
+                <label>Library Name</label>
+                <input type="text" id="libraryName" value="PCE Central Library">
+
+                <label>Academic Year</label>
+                <input type="text" id="academicYear" value="2025 - 2026">
+
+                <button class="btn btn-primary" id="saveGeneral">Save Changes</button>
+            </div>
+
+            <!-- LIBRARY RULES -->
+            <div class="card">
+                <h3><i class="fas fa-book-reader"></i> Library Rules</h3>
+
+                <label>Max Books (Student)</label>
+                <input type="number" id="maxBooks" value="3">
+
+                <label>Max Days Allowed</label>
+                <input type="number" id="maxDays" value="14">
+
+                <button class="btn btn-primary" id="updateRules">Update Rules</button>
+            </div>
+
+            <!-- NOTIFICATIONS -->
+            <div class="card">
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+
+                <div class="toggle">
+                    <span>Email Notifications</span>
+                    <input type="checkbox" id="emailNotif" checked>
+                </div>
+
+                <div class="toggle">
+                    <span>SMS Notifications</span>
+                    <input type="checkbox" id="smsNotif">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+// ===== GENERAL SETTINGS =====
+document.getElementById('saveGeneral').addEventListener('click', () => {
+    const libraryName = document.getElementById('libraryName').value;
+    const academicYear = document.getElementById('academicYear').value;
+
+    alert(`General Settings Saved!\nLibrary Name: ${libraryName}\nAcademic Year: ${academicYear}`);
+
+    // Backend placeholder
+    /*
+    fetch('/api/save-general-settings', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ libraryName, academicYear })
+    })
+    .then(res => res.json())
+    .then(data => alert('Settings saved successfully!'))
+    .catch(err => alert('Error: ' + err));
+    */
+});
+
+// ===== LIBRARY RULES =====
+document.getElementById('updateRules').addEventListener('click', () => {
+    const maxBooks = document.getElementById('maxBooks').value;
+    const maxDays = document.getElementById('maxDays').value;
+
+    alert(`Library Rules Updated!\nMax Books: ${maxBooks}\nMax Days: ${maxDays}`);
+
+    // Backend placeholder
+    /*
+    fetch('/api/update-rules', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ maxBooks, maxDays })
+    })
+    .then(res => res.json())
+    .then(data => alert('Rules updated successfully!'))
+    .catch(err => alert('Error: ' + err));
+    */
+});
+
+// ===== NOTIFICATIONS TOGGLE =====
+document.getElementById('emailNotif').addEventListener('change', (e) => {
+    alert(`Email Notifications ${e.target.checked ? 'Enabled' : 'Disabled'}`);
+    // Backend placeholder
+});
+
+document.getElementById('smsNotif').addEventListener('change', (e) => {
+    alert(`SMS Notifications ${e.target.checked ? 'Enabled' : 'Disabled'}`);
+    // Backend placeholder
+});
+</script>
+
+</body>
+</html>

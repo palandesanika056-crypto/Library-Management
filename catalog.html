@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Catalog</title>
+
+<!-- Font Awesome for search icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #eef5ff;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg,#4a90e2,#6366f1);
+    color: white;
+    padding: 1.5% 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Search & Category */
+.search-filter {
+    display: flex;
+    gap: 1%;
+    padding: 2% 4%;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    flex: 0 0 70%; /* 70% width */
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 2% 8% 2% 2%; /* vertical and horizontal padding in % */
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.search-box i {
+    position: absolute;
+    right: 2%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #555;
+}
+
+.category-select {
+    flex: 0 0 28%; /* 28% width */
+    padding: 2%;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* Catalog Layout */
+.catalog {
+    padding: 2% 4%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2%;
+    justify-content: flex-start;
+}
+
+/* Book Card */
+.book-card {
+    width: 23%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-bottom: 2%;
+    transition: transform 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+/* Book Info */
+.book-info {
+    padding: 10px;
+}
+
+.book-info h4 {
+    font-size: 1rem;
+    margin: 0 0 5px 0;
+}
+
+.book-info p {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 3px 0;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.available {
+    color: green;
+}
+
+.unavailable {
+    color: red;
+}
+
+/* Actions */
+.book-actions {
+    display: flex;
+    gap: 5%;
+    margin-top: 8px;
+}
+
+.book-actions button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.borrow {
+    background: #3399ff;
+    color: white;
+}
+
+.reserve {
+    background: #ffcc00;
+    color: #333;
+}
+
+.borrow:hover {
+    background: #2277cc;
+}
+
+.reserve:hover {
+    background: #e6b800;
+}
+
+/* Loader */
+.loader {
+    display: none;
+    width: 100%;
+    text-align: center;
+    margin: 20px 0;
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Footer */
+footer {
+    background: #003366;
+    color: white;
+    text-align: center;
+    padding: 2%;
+}
+
+/* Responsive */
+@media(max-width: 1024px){
+    .book-card { width: 31%; }
+}
+@media(max-width: 768px){
+    .book-card { width: 48%; }
+    .search-box, .category-select { flex: 1 1 100%; }
+}
+@media(max-width: 480px){
+    .book-card { width: 100%; }
+    .search-filter { flex-direction: column; gap: 2%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h2>📚 Book Catalog</h2>
+    <a href="student-dashboard.html">Back to Dashboard</a>
+</header>
+
+<div class="search-filter">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by title, author, ISBN">
+        <i class="fa fa-search"></i>
+    </div>
+    <select class="category-select" id="categorySelect">
+        <option value="All">All Categories</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Coding">Coding</option>
+        <option value="Historical">Historical</option>
+        <option value="Horror">Horror</option>
+        <option value="Fiction">Fiction</option>
+        <option value="Science">Science</option>
+    </select>
+</div>
+
+<div class="loader" id="loader">Searching...</div>
+
+<section class="catalog" id="catalog">
+    <!-- Books will be inserted dynamically -->
+</section>
+
+<footer>
+© 2025 College Library Management System
+</footer>
+
+<script>
+// Sample books
+const books = [
+    {title:"Introduction to Algorithms", author:"Thomas H. Cormen", status:"available", category:"Computer Science", img:"https://covers.openlibrary.org/b/id/10521258-L.jpg"},
+    {title:"Clean Code", author:"Robert C. Martin", status:"unavailable", category:"Coding", img:"https://covers.openlibrary.org/b/id/11153218-L.jpg"},
+    {title:"Do Androids Dream of Electric Sheep?", author:"Philip K. Dick", status:"available", category:"Fiction", img:"https://covers.openlibrary.org/b/id/10210234-L.jpg"},
+    {title:"Horror Story", author:"Jane Doe", status:"unavailable", category:"Horror", img:"https://covers.openlibrary.org/b/id/10893364-L.jpg"},
+    {title:"Engineering Basics", author:"John Smith", status:"available", category:"Engineering", img:"https://covers.openlibrary.org/b/id/10323456-L.jpg"},
+    {title:"History of Europe", author:"Alice Brown", status:"available", category:"Historical", img:"https://covers.openlibrary.org/b/id/10765432-L.jpg"},
+];
+
+// Function to render books
+function renderBooks(list){
+    const catalog = document.getElementById('catalog');
+    catalog.innerHTML = '';
+    list.forEach(book=>{
+        const card = document.createElement('div');
+        card.className = 'book-card';
+        card.innerHTML = `
+            <img src="${book.img}">
+            <div class="book-info">
+                <h4>${book.title}</h4>
+                <p>${book.author}</p>
+                <p class="status ${book.status}">${book.status.charAt(0).toUpperCase() + book.status.slice(1)}</p>
+                <div class="book-actions">
+                    <button class="borrow" ${book.status!=="available"?"disabled":""}>Borrow</button>
+                    <button class="reserve" ${book.status==="available"?"disabled":""}>Reserve</button>
+                </div>
+            </div>
+        `;
+        catalog.appendChild(card);
+
+        // Button actions
+        const borrowBtn = card.querySelector('.borrow');
+        const reserveBtn = card.querySelector('.reserve');
+
+        borrowBtn.onclick = ()=>{
+            alert(`You borrowed "${book.title}"`);
+            book.status = "unavailable";
+            renderBooks(books);
+        };
+        reserveBtn.onclick = ()=>{
+            alert(`You reserved "${book.title}"`);
+        };
+    });
+}
+
+// Initial render
+renderBooks(books);
+
+// Search functionality with 2s delay
+const searchInput = document.getElementById('searchInput');
+const categorySelect = document.getElementById('categorySelect');
+const loader = document.getElementById('loader');
+
+function searchBooks(){
+    loader.style.display = 'block';
+    setTimeout(()=>{
+        const query = searchInput.value.toLowerCase();
+        const category = categorySelect.value;
+        const filtered = books.filter(b=>{
+            const matchesQuery = b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query);
+            const matchesCategory = category==="All" || b.category===category;
+            return matchesQuery && matchesCategory;
+        });
+        renderBooks(filtered);
+        loader.style.display = 'none';
+    },2000);
+}
+
+searchInput.addEventListener('input', searchBooks);
+categorySelect.addEventListener('change', searchBooks);
+</script>
+
+</body>
+</html>

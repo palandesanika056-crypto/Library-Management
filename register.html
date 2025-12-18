@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#c7f9ff,#e0c3fc);
+}
+
+/* Smaller Card */
+.register-box{
+    width:90%;
+    max-width:34%;
+    padding:5%;
+    border-radius:5%;
+    background:rgba(255,255,255,0.4);
+    backdrop-filter:blur(22px);
+    box-shadow:0 30px 60px rgba(0,0,0,0.25);
+    text-align:center;
+}
+
+/* Heading */
+.register-box h2{
+    margin-bottom:7%;
+    font-size:180%;
+    font-weight:600;
+}
+
+/* Inputs */
+.input-group{
+    position:relative;
+    margin-bottom:5%;
+}
+
+.input-group input{
+    width:100%;
+    padding:4.5% 14%;
+    border:none;
+    border-radius:40px;
+    outline:none;
+    font-size:105%;
+    background:rgba(255,255,255,0.9);
+}
+
+.input-group i{
+    position:absolute;
+    right:6%;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:115%;
+    color:#4f46e5;
+}
+
+/* Button */
+.register-btn{
+    width:100%;
+    padding:4.5%;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(90deg,#22c55e,#16a34a);
+    color:white;
+    font-size:110%;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    transform:scale(1.02);
+    opacity:0.95;
+}
+
+/* Links */
+.links{
+    margin-top:6%;
+    font-size:95%;
+}
+
+.links a{
+    text-decoration:none;
+    color:#312e81;
+    font-weight:500;
+}
+
+/* Back */
+.back-btn{
+    display:inline-block;
+    margin-top:8%;
+    padding:3.5% 14%;
+    border-radius:40px;
+    background:#1e293b;
+    color:white;
+    text-decoration:none;
+    font-size:95%;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    .register-box{
+        max-width:70%;
+    }
+}
+
+@media(max-width:480px){
+    .register-box{
+        max-width:95%;
+        padding:7%;
+    }
+
+    .register-box h2{
+        font-size:160%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h2><i class="fa-solid fa-user-plus"></i> Student Registration</h2>
+
+    <form id="registerForm">
+
+        <div class="input-group">
+            <input type="text" placeholder="Full Name" required>
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <div class="input-group">
+            <input type="text" placeholder="Student ID" required>
+            <i class="fa-solid fa-id-card"></i>
+        </div>
+
+        <div class="input-group">
+            <input type="email" placeholder="Email Address" required>
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+
+     <div class="input-group">
+    <input type="password"
+           placeholder="Create 6-digit Password"
+           required
+           pattern="[0-9]{6}"
+           maxlength="6"
+           title="Password must be exactly 6 digits">
+    <i class="fa-solid fa-lock"></i>
+</div>
+
+<div class="input-group">
+    <input type="password"
+           placeholder="Confirm 6-digit Password"
+           required
+           pattern="[0-9]{6}"
+           maxlength="6"
+           title="Password must be exactly 6 digits">
+    <i class="fa-solid fa-lock"></i>
+</div>
+
+
+        <button type="submit" class="register-btn">
+            <i class="fa-solid fa-user-check"></i> Register
+        </button>
+
+    </form>
+
+    <div class="links">
+        <p>Already have an account?
+            <a href="student_login.html">Login here</a>
+        </p>
+    </div>
+
+    <a href="index.html" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i> Back to Home
+    </a>
+
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    alert("Registration Successful! ");
+    window.location.href="student-login.html";
+});
+</script>
+
+</body>
+</html>

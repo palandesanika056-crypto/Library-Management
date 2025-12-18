@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 10px 20px;
+            color: #333;
+        }
+
+        .logo-image {
+            width: 120px;
+            margin-bottom: 15px;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-image:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .title {
+            font-size: 36px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: #333;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeInDown 1s ease forwards;
+        }
+
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1000px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.75);
+            padding: 25px 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-left: 6px solid #34ace0;
+            transition: all 0.4s ease;
+        }
+
+        .info-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-left-color: #ff6b81;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        strong {
+            color: #ff6b81;
+        }
+
+        a {
+            color: #34ace0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #ff6b81;
+            text-decoration: underline;
+        }
+
+        .back-button {
+            display: flex;
+            justify-content: center;
+            margin: 50px auto 30px;
+        }
+
+        .back-button a {
+            background: #34ace0;
+            padding: 14px 30px;
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .back-button a:hover {
+            background: #ff6b81;
+            transform: scale(1.05) rotate(-2deg);
+        }
+
+        /* Map */
+        .map-container iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .map-container iframe:hover {
+            transform: scale(1.02);
+        }
+
+        /* Form */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
+            border-color: #34ace0;
+            box-shadow: 0 0 10px rgba(52,172,224,0.2);
+        }
+
+        .contact-form button {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: none;
+            background: #34ace0;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: #ff6b81;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 28px;
+            }
+
+            .info-box {
+                padding: 20px 20px;
+            }
+
+            .back-button a {
+                padding: 12px 25px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <img src="college-logo.png" alt="Pillai College of Engineering" class="logo-image">
+        <div class="title">CONTACT US</div>
+    </div>
+
+    <div class="container">
+
+        <!-- Location -->
+        <div class="info-box">
+            <h2>📍 PCE Location</h2>
+            <p><strong>Address:</strong> Pillai College of Engineering, Sector 16, New Panvel, Navi Mumbai.</p>
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3770.047374063048!2d73.0699245!3d18.9983902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c7d5d2f6b5bb%3A0x9d1a2e5f9b0db2b2!2sPillai%20College%20of%20Engineering!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" 
+                    allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="info-box">
+            <h2>☎️ Contact INFO</h2>
+            <p><strong>Phone:</strong> +91 12345 67890</p>
+            <p><strong>Email:</strong> 
+                <a href="mailto:info@pce.ac.in">info@pce.ac.in</a>
+            </p>
+            <p><strong>Emergency Contact:</strong> +91 98765 43210</p>
+        </div>
+
+        <!-- Office Hours -->
+        <div class="info-box">
+            <h2>⏰ Office Hours</h2>
+            <p><strong>Monday - Friday:</strong> 9:00 AM – 5:00 PM</p>
+            <p><strong>Saturday:</strong> 9:00 AM – 1:00 PM</p>
+        </div>
+
+        <!-- Social Media -->
+<!-- Add this in <head> to include Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-pVZ1j6X6xzM3CkPbN2UBTnwnQ8XkhA4YyXf9+0xDr0FRn6E7m+ZxC3c0Kbq9m72kwaj9cNf4V6o7K2nBmw5V+Q==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- Updated Social Media Section -->
+<!-- Social Media Section with Icons -->
+<!-- Add this in <head> to include Font Awesome -->
+<!-- Add this in <head> to include Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+<!-- Social Media Section -->
+<div class="info-box">
+    <h2>🌐 Connect With Us</h2>
+
+    <div style="display:flex; justify-content:center; gap:30px; margin-top:10px;">
+        <a href="https://www.facebook.com/pillaicollege/" target="_blank">
+            <i class="fa-brands fa-facebook-f"
+               style="font-size:30px; color:#1877f2;"></i>
+        </a>
+
+        <a href="https://twitter.com/pillaicollege/" target="_blank">
+            <i class="fa-brands fa-x-twitter"
+               style="font-size:30px; color:#000;"></i>
+        </a>
+
+        <a href="https://www.instagram.com/pillaiscollege/" target="_blank">
+            <i class="fa-brands fa-instagram"
+               style="font-size:30px; color:#e4405f;"></i>
+        </a>
+    </div>
+</div>
+
+
+
+
+
+        <!-- Feedback Form -->
+        <div class="info-box">
+            <h2>✉️ Send a Message</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="4" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <!-- Back Button -->
+        <div class="back-button">
+            <a href="index.html">⬅ Go Back to Home</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

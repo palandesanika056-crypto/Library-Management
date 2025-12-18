@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fines & Waivers - Faculty Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-green: #03aeb0;
+            --dark-green: #008080;
+            --navy-blue: #2c3e50;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+            --text-gray: #7f8c8d;
+            --warning: #f4c507;
+            --danger: #96180a;
+            --success: #27ae60;
+            --gold: #f1c40f;
+            --border-radius: 0.75rem;
+            --transition: all 0.3s ease;
+            --shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+            --modal-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.3);
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        @media (max-width: 75rem) {
+            html { font-size: 15px; }
+        }
+
+        @media (max-width: 62rem) {
+            html { font-size: 14px; }
+        }
+
+        @media (max-width: 48rem) {
+            html { font-size: 13px; }
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e3e9f7 100%);
+            min-height: 100vh;
+            color: #333;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        /* Header */
+        .staff-header {
+            background-color: var(--white);
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 90rem;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-img {
+            height: 3.5rem;
+            width: auto;
+            max-width: 100%;
+        }
+
+        .staff-info h2 {
+            color: var(--navy-blue);
+            font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+            margin-bottom: 0.25rem;
+        }
+
+        .staff-info p {
+            color: #000000;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .back-dashboard-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-dashboard-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-0.125rem);
+        }
+
+        .logout-btn {
+            background: var(--navy-blue);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logout-btn:hover {
+            background: #1a252f;
+            transform: translateY(-0.125rem);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 90rem;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2.5rem;
+            box-shadow: 0 0.625rem 1.875rem rgba(3, 174, 176, 0.3);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .faculty-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            border: 0.0625rem solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .summary-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .summary-card:hover {
+            transform: translateY(-0.3125rem);
+        }
+
+        .summary-card h3 {
+            color: var(--navy-blue);
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card .amount {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-fine .amount { color: var(--danger); }
+        .waiver-applied .amount { color: var(--success); }
+        .payable-amount .amount { color: var(--primary-green); }
+        .overdue-books .amount { color: var(--warning); }
+
+        /* Faculty Privilege Card */
+        .privilege-card {
+            background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+            border: 0.125rem solid var(--gold);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .privilege-icon {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .privilege-content h3 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+        }
+
+        .privilege-content p {
+            color: #856404;
+            opacity: 0.9;
+        }
+
+        /* Table Container */
+        .table-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            overflow-x: auto;
+        }
+
+        .table-container h2 {
+            color: var(--navy-blue);
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+        }
+
+        /* Table Styles */
+        .fines-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .fines-table th {
+            background-color: var(--navy-blue);
+            color: white;
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .fines-table td {
+            padding: 1.2rem;
+            border-bottom: 0.0625rem solid #eee;
+            color: #555;
+        }
+
+        .fines-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .fines-table tr:hover {
+            background-color: #f0f8ff;
+        }
+
+        .fines-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-waived {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-paid {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .payment-section h2 {
+            color: var(--navy-blue);
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+        }
+
+        .payment-amount {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--primary-green);
+            margin: 1.5rem 0;
+        }
+
+        .payment-amount small {
+            font-size: 1rem;
+            color: var(--text-gray);
+            display: block;
+        }
+
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .payment-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .qr-btn {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        .qr-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-0.1875rem);
+        }
+
+        .upi-btn {
+            background: #674ea7;
+            color: white;
+        }
+
+        .upi-btn:hover {
+            background: #5a4490;
+            transform: translateY(-0.1875rem);
+        }
+
+        .bank-btn {
+            background: var(--navy-blue);
+            color: white;
+        }
+
+        .bank-btn:hover {
+            background: #1a252f;
+            transform: translateY(-0.1875rem);
+        }
+
+        /* QR Code Modal */
+        .qr-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .qr-modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            max-width: 37.5rem;
+            width: 90%;
+            position: relative;
+            box-shadow: var(--modal-shadow);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-gray);
+            cursor: pointer;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: #f0f0f0;
+        }
+
+        .qr-code-container {
+            padding: 1.5rem;
+            background: white;
+            border-radius: 0.5rem;
+            display: inline-block;
+            margin: 1.5rem 0;
+            border: 0.125rem solid #f0f0f0;
+            min-height: 15rem;
+            min-width: 15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #qrCodeImage {
+            width: 15rem;
+            height: 15rem;
+            display: block;
+            border-radius: 0.5rem;
+        }
+
+        .demo-qr-placeholder {
+            width: 15rem;
+            height: 15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border-radius: 0.5rem;
+            border: 0.125rem dashed #ccc;
+            flex-direction: column;
+        }
+
+        .demo-qr-placeholder i {
+            font-size: 4rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        /* Loading Overlay */
+        #loadingOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            z-index: 9999;
+            font-size: 1.1rem;
+        }
+
+        .spinner {
+            border: 0.25rem solid rgba(255, 255, 255, 0.3);
+            border-top: 0.25rem solid var(--primary-green);
+            border-radius: 50%;
+            width: 3.125rem;
+            height: 3.125rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .staff-footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-gray);
+            border-top: 0.0625rem solid #eee;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            height: 2.5rem;
+            margin-bottom: 1rem;
+            width: auto;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 75rem) {
+            .header-container,
+            .main-container {
+                padding: 0 1.5rem;
+            }
+            
+            .page-header {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 62rem) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-right {
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .privilege-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            .summary-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .payment-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-btn {
+                width: 100%;
+                max-width: 18.75rem;
+                justify-content: center;
+            }
+            
+            #qrCodeImage,
+            .demo-qr-placeholder {
+                width: 12rem;
+                height: 12rem;
+            }
+        }
+
+        @media (max-width: 48rem) {
+            .main-container {
+                padding: 0 1rem;
+            }
+            
+            .page-header h1 {
+                font-size: clamp(1.25rem, 4vw, 1.8rem);
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-container {
+                padding: 1.5rem;
+            }
+            
+            .fines-table {
+                font-size: 0.9rem;
+            }
+            
+            .fines-table th,
+            .fines-table td {
+                padding: 0.8rem;
+            }
+            
+            .qr-modal-content {
+                padding: 2rem 1.5rem;
+                width: 95%;
+            }
+            
+            #qrCodeImage,
+            .demo-qr-placeholder {
+                width: 10rem;
+                height: 10rem;
+            }
+        }
+
+        @media (max-width: 37.5rem) {
+            .fines-table {
+                display: block;
+            }
+            
+            .fines-table thead {
+                display: none;
+            }
+            
+            .fines-table tr {
+                display: block;
+                margin-bottom: 1rem;
+                border: 0.0625rem solid #eee;
+                border-radius: 0.5rem;
+                padding: 1rem;
+            }
+            
+            .fines-table td {
+                display: block;
+                text-align: right;
+                padding: 0.5rem;
+                border-bottom: 0.0625rem solid #eee;
+                font-size: 0.9rem;
+            }
+            
+            .fines-table td:before {
+                content: attr(data-label);
+                float: left;
+                font-weight: 600;
+                color: var(--navy-blue);
+                font-size: 0.8rem;
+            }
+            
+            .fines-table td:last-child {
+                border-bottom: none;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .back-dashboard-btn,
+            .logout-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .payment-section {
+                padding: 1.5rem 1rem;
+            }
+            
+            .payment-amount {
+                font-size: clamp(1.75rem, 5vw, 2.5rem);
+            }
+            
+            .qr-modal-content {
+                padding: 1.5rem 1rem;
+            }
+            
+            #qrCodeImage,
+            .demo-qr-placeholder {
+                width: 8rem;
+                height: 8rem;
+            }
+            
+            .demo-qr-placeholder i {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 25rem) {
+            html { font-size: 12px; }
+            
+            .summary-card .amount {
+                font-size: clamp(1.5rem, 4vw, 2rem);
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .staff-header,
+            .header-right,
+            .payment-section,
+            .staff-footer,
+            .back-dashboard-btn,
+            .logout-btn {
+                display: none !important;
+            }
+            
+            body {
+                background: white;
+            }
+            
+            .main-container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            
+            .page-header {
+                box-shadow: none;
+                border: 0.0625rem solid #ccc;
+            }
+            
+            .summary-cards,
+            .privilege-card,
+            .table-container {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 0.0625rem solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="staff-header">
+        <div class="header-container">
+            <div class="header-left">
+                <img src="pce-logo.png" alt="PCE Logo" class="logo-img" loading="lazy">
+                <div class="staff-info">
+                    <h2 id="welcomeName">Welcome, Faculty</h2>
+                    <p id="staffDetails">Department | Staff ID: Loading...</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="back-dashboard-btn" onclick="navigateTo('staff-dashboard.html')">
+                    <i class="fas fa-tachometer-alt"></i> Back to Dashboard
+                </button>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>Faculty Fines & Waivers</h1>
+            <p>Manage your library fines with faculty benefits and discounts</p>
+            <div class="faculty-badge">
+                <i class="fas fa-percentage"></i> Faculty Privilege: 50% Fine Waiver
+            </div>
+        </section>
+
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+            <div class="summary-card total-fine">
+                <h3>Total Fine Amount</h3>
+                <div class="amount">₹500</div>
+                <p>Before faculty waiver</p>
+            </div>
+            <div class="summary-card waiver-applied">
+                <h3>Waiver Applied</h3>
+                <div class="amount">₹250</div>
+                <p>50% faculty discount</p>
+            </div>
+            <div class="summary-card payable-amount">
+                <h3>Payable Amount</h3>
+                <div class="amount">₹250</div>
+                <p>After waiver</p>
+            </div>
+            <div class="summary-card overdue-books">
+                <h3>Overdue Books</h3>
+                <div class="amount">2</div>
+                <p>Books causing fines</p>
+            </div>
+        </div>
+
+        <!-- Faculty Privilege Card -->
+        <div class="privilege-card">
+            <div class="privilege-icon">
+                <i class="fas fa-award"></i>
+            </div>
+            <div class="privilege-content">
+                <h3>Faculty Fine Waiver Benefit</h3>
+                <p>As a faculty member, you receive a 50% automatic waiver on all library fines. This benefit is applied instantly to any overdue charges.</p>
+            </div>
+        </div>
+
+        <!-- Fines Details Table -->
+        <div class="table-container">
+            <h2>Fine Details</h2>
+            <table class="fines-table" id="finesTable">
+                <thead>
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Due Date</th>
+                        <th>Days Late</th>
+                        <th>Original Fine</th>
+                        <th>Waiver Applied</th>
+                        <th>Final Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Data will be loaded dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="payment-section">
+            <h2>Pay Your Fine</h2>
+            <p style="color: var(--text-gray); max-width: 37.5rem; margin: 0 auto 1.5rem;">
+                Pay your remaining fine amount securely using any of the methods below.
+            </p>
+            
+            <div class="payment-amount" id="paymentAmountDisplay">
+                ₹250
+                <small>After 50% faculty waiver</small>
+            </div>
+
+            <div class="payment-options">
+                <button class="payment-btn qr-btn" id="qrPaymentBtn">
+                    <i class="fas fa-qrcode"></i> Pay via QR Code
+                </button>
+                <button class="payment-btn upi-btn" id="upiPaymentBtn">
+                    <i class="fas fa-mobile-alt"></i> Pay via UPI
+                </button>
+                <button class="payment-btn bank-btn" id="bankPaymentBtn">
+                    <i class="fas fa-university"></i> Bank Transfer
+                </button>
+            </div>
+
+            <p style="color: var(--text-gray); font-size: 0.9rem; margin-top: 1.5rem;">
+                <i class="fas fa-lock"></i> All payments are secure and encrypted
+            </p>
+        </div>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div class="qr-modal" id="qrModal">
+        <div class="qr-modal-content">
+            <button class="close-modal" id="closeModalBtn">&times;</button>
+            <h2>Scan QR Code to Pay</h2>
+            <p style="color: var(--text-gray); margin-bottom: 1rem;">
+                Amount: <strong id="qrAmount">₹250</strong>
+                <br>
+                <small>Faculty ID: <span id="facultyQrId">PCE-FAC-2023</span></small>
+            </p>
+            
+            <div class="qr-code-container">
+                <img id="qrCodeImage" src="" alt="QR Code">
+                <div id="demoQrPlaceholder" class="demo-qr-placeholder" style="display: none;">
+                    <i class="fas fa-qrcode"></i>
+                    <p style="margin-top: 0.5rem; color: #666; text-align: center;">Demo QR Code<br><small>(For demonstration only)</small></p>
+                </div>
+            </div>
+            
+            <p style="color: var(--text-gray); font-size: 0.9rem; margin: 1rem 0;">
+                <i class="fas fa-info-circle"></i> Scan with any UPI app to pay
+            </p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
+                <button class="payment-btn upi-btn" id="confirmPaymentBtn" style="padding: 0.75rem 1.5rem;">
+                    <i class="fas fa-check"></i> I've Paid
+                </button>
+                <button class="payment-btn bank-btn" id="cancelModalBtn" style="padding: 0.75rem 1.5rem; background: var(--text-gray);">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="staff-footer">
+        <div>
+            <img src="pce-logo.png" alt="PCE Logo" class="footer-logo" loading="lazy">
+            <p>© 2025 PCE Library Portal - Faculty Fines</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                For fine-related queries: fines-faculty@pce.edu | Phone: (022) 2745 5679
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // === SHARED DATA FOR ALL STAFF PAGES ===
+        const SHARED_STAFF_DATA = {
+            booksBorrowed: 5,
+            dueSoon: 2,
+            totalFines: 855,
+            lastUpdated: Date.now()
+        };
+
+        function saveSharedData() {
+            sessionStorage.setItem('sharedStaffData', JSON.stringify(SHARED_STAFF_DATA));
+        }
+
+        function loadSharedData() {
+            const saved = sessionStorage.getItem('sharedStaffData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                Object.assign(SHARED_STAFF_DATA, data);
+            }
+            return SHARED_STAFF_DATA;
+        }
+
+        // Configuration
+        const UPI_ID = "library@pce.ifsc";
+        const MERCHANT_NAME = "PCE Library";
+        const FINE_PER_DAY = 10;
+
+        // Faculty fines data
+        const FACULTY_FINES_DATA = [
+            {
+                id: 1,
+                bookName: "Advanced Machine Learning",
+                dueDate: "2024-11-14",
+                daysLate: 5,
+                originalFine: 100,
+                waiverApplied: 50,
+                finalAmount: 50,
+                status: "pending"
+            },
+            {
+                id: 2,
+                bookName: "Data Structures & Algorithms",
+                dueDate: "2024-11-20",
+                daysLate: 3,
+                originalFine: 60,
+                waiverApplied: 30,
+                finalAmount: 30,
+                status: "pending"
+            },
+            {
+                id: 3,
+                bookName: "Database Management Systems",
+                dueDate: "2024-10-15",
+                daysLate: 20,
+                originalFine: 200,
+                waiverApplied: 100,
+                finalAmount: 100,
+                status: "pending"
+            },
+            {
+                id: 4,
+                bookName: "Computer Networks",
+                dueDate: "2024-09-30",
+                daysLate: 45,
+                originalFine: 450,
+                waiverApplied: 225,
+                finalAmount: 225,
+                status: "waived"
+            },
+            {
+                id: 5,
+                bookName: "Operating System Concepts",
+                dueDate: "2024-08-10",
+                daysLate: 90,
+                originalFine: 900,
+                waiverApplied: 450,
+                finalAmount: 450,
+                status: "paid"
+            }
+        ];
+
+        // Global variables
+        let facultyInfo = null;
+        let finesTotals = null;
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM loaded, initializing staff-fines...');
+            
+            // Check login status
+            const isLoggedIn = sessionStorage.getItem('isStaffLoggedIn');
+            const staffId = sessionStorage.getItem('staffId');
+            
+            if (!isLoggedIn || !staffId) {
+                alert("Please login as staff first!");
+                window.location.href = "staff-login.html";
+                return;
+            }
+            
+            // Load shared data
+            loadSharedData();
+            
+            // Load faculty info
+            facultyInfo = loadFacultyInfo(staffId);
+            
+            // Load fines data
+            loadFinesData();
+            
+            // Update payment amount display
+            updatePaymentDisplay();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            console.log('Staff-fines initialization complete');
+        });
+
+        // Set up all event listeners (FROM TEST.HTML - SIMPLE & WORKING)
+        function setupEventListeners() {
+            console.log('Setting up event listeners...');
+            
+            // Get elements
+            const qrPaymentBtn = document.getElementById('qrPaymentBtn');
+            const qrModal = document.getElementById('qrModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const confirmPaymentBtn = document.getElementById('confirmPaymentBtn');
+            const qrCodeImage = document.getElementById('qrCodeImage');
+            const demoQrPlaceholder = document.getElementById('demoQrPlaceholder');
+            const qrAmount = document.getElementById('qrAmount');
+            const facultyQrId = document.getElementById('facultyQrId');
+            const upiPaymentBtn = document.getElementById('upiPaymentBtn');
+            const bankPaymentBtn = document.getElementById('bankPaymentBtn');
+            
+            // QR Payment Button - WORKING FROM TEST.HTML
+            if (qrPaymentBtn) {
+                qrPaymentBtn.addEventListener('click', function() {
+                    console.log("QR payment button clicked!");
+                    
+                    const payableAmount = calculateTotalPayable();
+                    
+                    if (payableAmount <= 0) {
+                        alert("You have no pending fines to pay.");
+                        return;
+                    }
+                    
+                    // Update modal content
+                    qrAmount.textContent = `₹${payableAmount}`;
+                    facultyQrId.textContent = facultyInfo ? facultyInfo.staffId : "PCE-FAC-2023";
+                    
+                    // Generate QR code
+                    generateQRCode(payableAmount, facultyInfo ? facultyInfo.staffId : "PCE-FAC-2023");
+                    
+                    // Show modal
+                    qrModal.style.display = 'flex';
+                });
+                console.log('QR button listener added');
+            } else {
+                console.error('QR button not found!');
+            }
+            
+            // UPI Payment Button
+            if (upiPaymentBtn) {
+                upiPaymentBtn.addEventListener('click', function() {
+                    payViaUPI();
+                });
+            }
+            
+            // Bank Payment Button
+            if (bankPaymentBtn) {
+                bankPaymentBtn.addEventListener('click', function() {
+                    payViaBank();
+                });
+            }
+            
+            // Modal close buttons
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', function() {
+                    qrModal.style.display = 'none';
+                });
+            }
+            
+            if (cancelModalBtn) {
+                cancelModalBtn.addEventListener('click', function() {
+                    qrModal.style.display = 'none';
+                });
+            }
+            
+            // Confirm payment button
+            if (confirmPaymentBtn) {
+                confirmPaymentBtn.addEventListener('click', function() {
+                    simulateRealPayment();
+                });
+            }
+            
+            // Close modal when clicking outside
+            document.addEventListener('click', function(event) {
+                if (event.target === qrModal) {
+                    qrModal.style.display = 'none';
+                }
+            });
+            
+            // Close modal with Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && qrModal.style.display === 'flex') {
+                    qrModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Generate QR code (FROM TEST.HTML - SIMPLE & WORKING)
+        function generateQRCode(amount, facultyId) {
+            console.log('Generating QR code for amount:', amount);
+            
+            const qrCodeImage = document.getElementById('qrCodeImage');
+            const demoQrPlaceholder = document.getElementById('demoQrPlaceholder');
+            
+            // Create UPI payment string
+            const upiString = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${amount}&tn=Faculty%20Fine%20${facultyId}&cu=INR`;
+            console.log('UPI String:', upiString);
+            
+            // TRY 1: Use Google Charts API (Most reliable)
+            const googleQrUrl = `https://chart.googleapis.com/chart?cht=qr&chs=300x300&chl=${encodeURIComponent(upiString)}&choe=UTF-8`;
+            
+            // TRY 2: Use QuickChart API as backup
+            const quickChartQrUrl = `https://quickchart.io/qr?text=${encodeURIComponent(upiString)}&size=300`;
+            
+            // TRY 3: Use QRServer API as another backup
+            const qrServerUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(upiString)}`;
+            
+            // Set image source with error handling
+            qrCodeImage.onload = function() {
+                console.log('QR code loaded successfully');
+                qrCodeImage.style.display = 'block';
+                if (demoQrPlaceholder) demoQrPlaceholder.style.display = 'none';
+            };
+            
+            qrCodeImage.onerror = function() {
+                console.log('First QR API failed, trying backup...');
+                qrCodeImage.src = quickChartQrUrl;
+                
+                qrCodeImage.onerror = function() {
+                    console.log('Second QR API failed, trying third backup...');
+                    qrCodeImage.src = qrServerUrl;
+                    
+                    qrCodeImage.onerror = function() {
+                        console.log('All QR APIs failed, showing demo placeholder');
+                        qrCodeImage.style.display = 'none';
+                        if (demoQrPlaceholder) {
+                            demoQrPlaceholder.style.display = 'flex';
+                            // Add demo image here if you have one
+                        demoQrPlaceholder.innerHTML = '<img src="demo-qr.png" alt="Demo QR" style="width:100%;height:100%;">';
+                        }
+                    };
+                };
+            };
+            
+            // Start with Google Charts API
+            qrCodeImage.src = googleQrUrl;
+            qrCodeImage.style.display = 'block';
+            if (demoQrPlaceholder) demoQrPlaceholder.style.display = 'none';
+        }
+
+        // Load faculty information
+        function loadFacultyInfo(staffId) {
+            console.log('Loading faculty info for:', staffId);
+            
+            const facultyData = {
+                "PCE001": { 
+                    name: "Dr. Rajesh Kumar", 
+                    department: "Computer Engineering", 
+                    staffId: "PCE-FAC-2023",
+                    email: "rajesh.kumar@pce.edu"
+                },
+            };
+            
+            const data = facultyData[staffId] || facultyData["PCE001"];
+            
+            // Update UI
+            const welcomeName = document.getElementById('welcomeName');
+            const staffDetails = document.getElementById('staffDetails');
+            
+            if (welcomeName) welcomeName.textContent = `Welcome, ${data.name}`;
+            if (staffDetails) staffDetails.textContent = `${data.department} | Staff ID: ${data.staffId}`;
+            
+            return data;
+        }
+
+        // Load fines data
+        function loadFinesData() {
+            console.log('Loading fines data...');
+            
+            const tableBody = document.getElementById('tableBody');
+            if (!tableBody) {
+                console.error('Table body not found!');
+                return;
+            }
+            
+            // Calculate totals
+            let totalOriginal = 0;
+            let totalWaiver = 0;
+            let totalFinal = 0;
+            let overdueBooks = 0;
+            
+            tableBody.innerHTML = '';
+            
+            FACULTY_FINES_DATA.forEach(fine => {
+                totalOriginal += fine.originalFine;
+                totalWaiver += fine.waiverApplied;
+                totalFinal += fine.finalAmount;
+                if (fine.status === 'pending') {
+                    overdueBooks++;
+                }
+                
+                const row = document.createElement('tr');
+                
+                // Determine status badge
+                let statusBadge = '';
+                if (fine.status === 'pending') {
+                    statusBadge = '<span class="status-badge status-pending">Pending</span>';
+                } else if (fine.status === 'waived') {
+                    statusBadge = '<span class="status-badge status-waived">Fully Waived</span>';
+                } else if (fine.status === 'paid') {
+                    statusBadge = '<span class="status-badge status-paid">Paid</span>';
+                }
+                
+                // Check if fully waived
+                const finalAmountDisplay = fine.status === 'waived' ? 
+                    '<span style="color: var(--success); font-weight: 600;">₹0 (Waived)</span>' : 
+                    `₹${fine.finalAmount}`;
+                
+                row.innerHTML = `
+                    <td data-label="Book Name">${fine.bookName}</td>
+                    <td data-label="Due Date">${formatDate(fine.dueDate)}</td>
+                    <td data-label="Days Late">${fine.daysLate} days</td>
+                    <td data-label="Original Fine">₹${fine.originalFine}</td>
+                    <td data-label="Waiver Applied"><span style="color: var(--success);">-₹${fine.waiverApplied}</span><br><small style="color: var(--text-gray);">50% faculty waiver</small></td>
+                    <td data-label="Final Amount">${finalAmountDisplay}</td>
+                    <td data-label="Status">${statusBadge}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Add total row
+            const totalRow = document.createElement('tr');
+            totalRow.style.fontWeight = '600';
+            totalRow.style.background = '#f8f9fa';
+            totalRow.innerHTML = `
+                <td colspan="3" style="text-align: right;">Totals:</td>
+                <td data-label="Total Original">₹${totalOriginal}</td>
+                <td data-label="Total Waiver"><span style="color: var(--success);">-₹${totalWaiver}</span></td>
+                <td data-label="Total Final">₹${totalFinal}</td>
+                <td></td>
+            `;
+            tableBody.appendChild(totalRow);
+            
+            // Update summary cards
+            document.querySelector('.total-fine .amount').textContent = `₹${totalOriginal}`;
+            document.querySelector('.waiver-applied .amount').textContent = `-₹${totalWaiver}`;
+            document.querySelector('.payable-amount .amount').textContent = `₹${totalFinal}`;
+            document.querySelector('.overdue-books .amount').textContent = overdueBooks;
+            
+            // Store totals globally
+            finesTotals = { totalOriginal, totalWaiver, totalFinal, overdueBooks };
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+        }
+
+        // Calculate total payable amount
+        function calculateTotalPayable() {
+            return FACULTY_FINES_DATA
+                .filter(fine => fine.status === 'pending')
+                .reduce((sum, fine) => sum + fine.finalAmount, 0);
+        }
+
+        // Update payment display
+        function updatePaymentDisplay() {
+            const payableAmount = calculateTotalPayable();
+            const display = document.getElementById('paymentAmountDisplay');
+            
+            if (payableAmount > 0) {
+                display.innerHTML = `₹${payableAmount}<small>After 50% faculty waiver</small>`;
+            } else {
+                display.innerHTML = `₹0<small>No pending fines</small>`;
+                // Disable payment buttons
+                document.querySelectorAll('.payment-btn').forEach(btn => {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.6';
+                    btn.style.cursor = 'not-allowed';
+                });
+            }
+        }
+
+        // Pay via UPI
+        function payViaUPI() {
+            console.log('UPI payment button clicked');
+            
+            const payableAmount = calculateTotalPayable();
+            
+            if (payableAmount <= 0) {
+                alert("You have no pending fines to pay.");
+                return;
+            }
+            
+            const staffDetails = document.getElementById('staffDetails').textContent;
+            const facultyId = staffDetails.split('Staff ID: ')[1] || 'Unknown';
+            
+            // Create UPI link
+            const upiLink = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(MERCHANT_NAME)}&am=${payableAmount}&tn=Faculty%20Fine%20${facultyId}&cu=INR`;
+            
+            // Try to open UPI app
+            window.location.href = upiLink;
+            
+            // Fallback instructions
+            setTimeout(() => {
+                if (confirm("If UPI app didn't open, copy this UPI ID:\n\n" + UPI_ID + "\n\nAmount: ₹" + payableAmount + "\n\nClick OK to simulate payment instead.")) {
+                    simulateRealPayment();
+                }
+            }, 1000);
+        }
+
+        // Pay via Bank
+        function payViaBank() {
+            console.log('Bank payment button clicked');
+            
+            const payableAmount = calculateTotalPayable();
+            
+            if (payableAmount <= 0) {
+                alert("You have no pending fines to pay.");
+                return;
+            }
+            
+            const bankDetails = `
+                Bank Transfer Details:
+                -----------------------
+                Bank: State Bank of India
+                Account Name: PCE Library Fund
+                Account Number: 12345678901
+                IFSC Code: SBIN0001234
+                Amount: ₹${payableAmount}
+                
+                Important: Use your faculty ID as payment reference.
+                
+                After transfer, please email the receipt to:
+                library-finance@pce.edu
+                
+                Would you like to simulate this payment instead?
+            `;
+            
+            if (confirm(bankDetails)) {
+                simulateRealPayment();
+            }
+        }
+
+        // Simulate real payment
+        async function simulateRealPayment() {
+            console.log('Simulating payment...');
+            
+            const payableAmount = calculateTotalPayable();
+            
+            if (payableAmount <= 0) {
+                alert("You have no pending fines to pay.");
+                const qrModal = document.getElementById('qrModal');
+                if (qrModal) qrModal.style.display = 'none';
+                return;
+            }
+            
+            if (!confirm(`Confirm payment of ₹${payableAmount}?\n\nThis will mark all pending fines as paid.`)) {
+                return;
+            }
+            
+            try {
+                // Show loading
+                showLoading("Processing payment...");
+                
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Update fines status to paid
+                FACULTY_FINES_DATA.forEach(fine => {
+                    if (fine.status === 'pending') {
+                        fine.status = 'paid';
+                    }
+                });
+                
+                // Update shared data
+                const sharedData = loadSharedData();
+                sharedData.totalFines = Math.max(0, sharedData.totalFines - payableAmount);
+                saveSharedData();
+                
+                // Update UI
+                loadFinesData();
+                updatePaymentDisplay();
+                
+                const qrModal = document.getElementById('qrModal');
+                if (qrModal) qrModal.style.display = 'none';
+                
+                // Show success message
+                setTimeout(() => {
+                    hideLoading();
+                    alert(`✅ Payment of ₹${payableAmount} successful!\n\nAll fines have been cleared. A receipt has been sent to your registered email.`);
+                }, 500);
+                
+            } catch (error) {
+                hideLoading();
+                alert("⚠️ Payment processing failed. Please try again or contact library staff.");
+                console.error('Payment error:', error);
+            }
+        }
+
+        // Show loading overlay
+        function showLoading(message = "Processing...") {
+            // Remove existing overlay if any
+            hideLoading();
+            
+            const overlay = document.createElement('div');
+            overlay.id = 'loadingOverlay';
+            overlay.innerHTML = `
+                <div class="spinner"></div>
+                <p style="margin-top: 1.5rem;">${message}</p>
+            `;
+            
+            document.body.appendChild(overlay);
+        }
+
+        // Hide loading overlay
+        function hideLoading() {
+            const overlay = document.getElementById('loadingOverlay');
+            if (overlay) {
+                overlay.remove();
+            }
+        }
+
+        // Navigation function
+        function navigateTo(page) {
+            window.location.href = page;
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm("Are you sure you want to logout?")) {
+                sessionStorage.removeItem('isStaffLoggedIn');
+                sessionStorage.removeItem('staffId');
+                alert("Logged out successfully.");
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>
